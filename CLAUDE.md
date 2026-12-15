@@ -82,8 +82,8 @@ CSS（最近一期页面的 `<style>` 里没有这段——2026-10-17 前的页�
 
 | 系列 | 文件名 | 路线图 | 状态 |
 |---|---|---|---|
-| AI 超级个体实战（原） | `{slug}-day{N}.html` | `TOPICS.md` | Day 1–59 已收口 |
-| **Skills 精选（新）** | `{slug}-skill{N}.html` | `SKILLS.md` | 连载中 |
+| AI 超级个体实战（原） | `{slug}-day{N}.html` | `TOPICS.md` | Day 1–64 已收口 |
+| **Skills 精选（新）** | `{slug}-skill{N}.html` | `SKILLS.md` | 连载中（Skill 1–37） |
 
 **上面「自停 / 自愈 / 英文泄漏自查」三条规则对本系列同样成立**，只是把 `TOPICS.md` 换成 `SKILLS.md`、把 `*-day*.html` 换成 `*-skill*.html`：
 - `N_pub` = `ls *-skill*.html` 去 `.en.html`、去前导零取最大（注意 `skills-library-day36.html` / `skill-maintenance-day59.html` 属于 day 系列，不算）。

@@ -1,6 +1,6 @@
 # Skill Shelf Roadmap — 「Skills 精选」系列选题表
 
-> **⚠️ routine 须知**：本表是**本系列**（`*-skill{N}.html`）的唯一真相源，与 `TOPICS.md`（已收口的 Day 1–59 工程系列）互不相干、编号各走各的。
+> **⚠️ routine 须知**：本表是**本系列**（`*-skill{N}.html`）的唯一真相源，与 `TOPICS.md`（已收口的 Day 1–64 工程系列）互不相干、编号各走各的（当前计划至 Skill 37）。
 > 只写下面**已列出**的条目；**全部写完就停**——别自己发明新条目、别往本文件加行，只发一条 PushNotification 请 BigCat 续单。
 > 新条目由 BigCat 手动或 deep-research 反哺加入。
 
@@ -93,3 +93,8 @@
 ## 增补 · 月度前沿刷新（不走「榜单开路」节奏，单条深挖）
 
 - Skill 35 [深挖]: agent-plugins — Agent Plugins 1.0.0：skill 与 MCP server 终于有了统一打包格式 — 2026-08 由 Amazon / Anysphere(Cursor) / Microsoft / OpenAI / Vercel 五方联合发布的厂商中立打包规范；plugin 就是一个文件夹：必需的 `plugin.json` 清单 + 可选 `skills/`（每个 skill 一份 SKILL.md，沿用 Agent Skills 规范）+ 可选 `mcp.json`（声明 MCP servers）；规范刻意只定义包格式，把安装/权限/安全/分发的信任边界留给各客户端；首发客户端逐个给装法（VS Code、Copilot CLI、Copilot app、Codex、Cursor、Kiro）并与 Claude Code 自家 plugin / marketplace 格式对照；「自己的工具集写一次、跨客户端复用」的最短路径；什么时候不该打包（只有一个 skill、只用一个客户端时一份 SKILL.md 就够）；与 Skill 6 skill-authoring / Skill 8 agents-md / Skill 12 mcp-security / Skill 30 untrusted-skills 的分工（月度前沿刷新纳入 2026-09；来源：https://github.com/agentplugins/agent-plugins-spec 与 https://github.blog/changelog/2026-08-12-agent-plugins-1-0-in-vs-code-copilot-cli-and-the-copilot-app/）
+
+## C11 · 前端设计与 Design-to-Code（Frontend & UI Design）
+
+- Skill 36 [榜单]: frontend-ui-skills-roundup — 前端设计与 UI 类 skills / MCP 榜单 — 补齐一线编码生态中高频的前端界面设计与设计稿落地工具链；覆盖 Anthropic 官方 `frontend-design` skill（治紫色渐变 AI 味）、Figma MCP（直读实时设计稿 tokens/组件/变量）、Vercel 官方 `vercel-labs/agent-skills`（`react-best-practices` 性能规则与 `web-design-guidelines` WCAG/响应式审计）、shadcn/ui MCP 等；区分「审美约束型 / 设计稿接入型 / 框架性能与可访问性审计型」三类工具；缺乏确定性 oracle 时的验收近似（Playwright 视觉与无障碍检查）及规则叠加的 context 税（2026-12 全站缺口审计补入；与 Skill 15 办公品牌规范分工，本类专讲 Web/产品前端工程）
+- Skill 37 [深挖]: figma-mcp-design-to-code — Figma MCP 与 Design-to-Code 流水线 — 主角：Figma MCP + Anthropic `frontend-design` + Vercel `web-design-guidelines` 端到端链路；从 Figma 读取实时 frame tokens/变量/布局结构到生成响应式 React/CSS 组件并完成可访问性审计；真实边界与代价（图层结构混乱导致还原失真、设计系统 token 漂移、复杂交互动效仍需手写，以及什么时候直接写代码比接 Figma 更快）

@@ -4,7 +4,7 @@
 
 源是仓库中的文件本身（`ls *-{day,week,book,issue}*.html`）。本文件是主题查找表：N → 主题。
 
-**本路线图已收口：Day 1–53 封顶，不再自动续写。** Phase 1–5（Day 1–48）为 AI 超级个体工程全集；Phase 6（Day 49–53）是 cross-ref 补齐的工程空白（推理模型工程化 / 安全护栏与沙箱 / 自动 prompt 优化 / 智能体商务与支付协议 / 用 AI 学习的护栏工程）——概念归 ai-ml，本 routine 只讲工程。向量库 / ANN 索引等已在两边覆盖（ai-ml Day 4/22 + 本 routine Day 11/43），不再补。Day 53 是从 deep-research「初级工程师」一期反哺回来的手动增补（learning guardrails + junior engineer 组织用法），非 cron 产出。
+**本路线图已收口：Day 1–64 封顶，不再自动续写。** Phase 1–5（Day 1–48）为 AI 超级个体工程全集；Phase 6（Day 49–53）是 cross-ref 补齐的工程空白（推理模型工程化 / 安全护栏与沙箱 / 自动 prompt 优化 / 智能体商务与支付协议 / 用 AI 学习的护栏工程）——概念归 ai-ml，本 routine 只讲工程；Day 54–64 为 deep-research 反哺、2026-09/10 月度前沿刷新（MCP 无状态化 / ACS / 专用网安模型 / 托管 harness）及 2026-11 手动增补（团队里的 Agent 同事）。向量库 / ANN 索引等已在两边覆盖（ai-ml Day 4/22 + 本 routine Day 11/43），不再补。Day 53 是从 deep-research「初级工程师」一期反哺回来的手动增补（learning guardrails + junior engineer 组织用法），非 cron 产出。
 
 ## Phase 1 — Engineering 核心
 - Day 1: Prompt Engineering — System prompt 架构、四层结构、XML vs MD、CoT 边界、prefix caching
