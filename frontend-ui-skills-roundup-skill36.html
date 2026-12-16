@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Skill 36 · 前端设计与 UI 类 Skills 榜单 — Super Individual</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"SF Pro Display","Noto Sans SC",sans-serif;background:linear-gradient(135deg,#1a0b2e 0%,#16213e 50%,#0a0e1a 100%);color:#e8e6f5;line-height:1.75;min-height:100vh}
+.container{max-width:780px;margin:0 auto;padding:24px 20px 80px}
+header{text-align:center;padding:60px 0 28px}
+.week-tag{display:inline-block;font-size:0.78rem;color:#00d4ff;font-family:"SF Mono",Menlo,monospace;letter-spacing:2px;border:1px solid rgba(0,212,255,0.4);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+header h1{font-size:1.95rem;font-weight:800;background:linear-gradient(135deg,#ff6ec4 0%,#7b61ff 50%,#00d4ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;line-height:1.3}
+header h2{font-size:1rem;color:#a0a4b8;margin-top:8px;font-weight:400;letter-spacing:1px}
+header .date{font-size:0.82rem;color:#6a6e88;margin-top:14px;font-family:"SF Mono",Menlo,monospace}
+header .pitch{margin-top:20px;font-size:0.95rem;color:#ff6ec4;font-style:italic}
+.xref{display:block;text-align:center;margin:0 0 8px;font-size:0.85rem}
+.xref a{color:#00d4ff;text-decoration:none;border-bottom:1px dotted rgba(0,212,255,0.4)}
+.intro{background:rgba(123,97,255,0.08);border-left:3px solid #7b61ff;padding:20px 22px;border-radius:8px;margin:36px 0;font-size:0.96rem}
+.intro h3{font-size:0.85rem;color:#7b61ff;letter-spacing:2px;margin-bottom:10px;font-family:"SF Mono",Menlo,monospace}
+.section{margin:48px 0;background:rgba(255,255,255,0.03);padding:28px 26px;border-radius:12px;border:1px solid rgba(255,255,255,0.06)}
+.section .num{display:inline-block;font-size:0.78rem;color:#00d4ff;font-family:"SF Mono",Menlo,monospace;letter-spacing:2px;margin-bottom:8px}
+.section h2{font-size:1.35rem;color:#fff;margin-bottom:6px;font-weight:700;line-height:1.35}
+.section .claim{font-size:0.95rem;color:#ff6ec4;font-style:italic;margin-bottom:20px;border-bottom:1px dashed rgba(255,110,196,0.2);padding-bottom:14px}
+.section h3{font-size:0.95rem;color:#7b61ff;margin:22px 0 10px;letter-spacing:1px;font-family:"SF Mono",Menlo,monospace}
+.section p{margin-bottom:12px;color:#d8d6e8;font-size:0.95rem}
+.section ul,.section ol{margin:8px 0 14px 20px}
+.section li{margin-bottom:6px;color:#d8d6e8;font-size:0.94rem}
+pre{background:#0a0e1a;border:1px solid rgba(0,212,255,0.18);border-radius:8px;padding:16px 18px;overflow-x:auto;margin:14px 0;font-size:0.82rem;line-height:1.6}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;color:#7be9d4}
+pre code{color:#d8e8e8}
+.tag-claude{color:#ff6ec4}.tag-gpt{color:#7be9d4}.tag-key{color:#ffd166}.tag-com{color:#6a6e88}
+.fail{background:rgba(255,87,87,0.08);border-left:3px solid #ff5757;padding:12px 16px;border-radius:6px;margin:14px 0;font-size:0.9rem}
+.fail strong{color:#ff8a8a}
+.res{font-size:0.86rem;color:#a0a4b8;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06)}
+.res a{color:#00d4ff;text-decoration:none;border-bottom:1px dotted rgba(0,212,255,0.4)}
+.glossary{background:rgba(0,212,255,0.05);border-radius:10px;padding:22px 24px;margin:36px 0;border:1px solid rgba(0,212,255,0.15)}
+.glossary h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.glossary dl{font-size:0.9rem}
+.glossary dt{color:#ffd166;font-family:"SF Mono",Menlo,monospace;margin-top:10px;font-size:0.85rem}
+.glossary dd{color:#d8d6e8;margin-left:0;margin-top:2px}
+.refs{margin-top:30px}
+.refs h3{color:#7b61ff;font-size:0.9rem;letter-spacing:2px;margin-bottom:12px;font-family:"SF Mono",Menlo,monospace}
+.refs ul{list-style:none;margin-left:0}
+.refs li{margin-bottom:8px;font-size:0.88rem}
+.refs a{color:#00d4ff;text-decoration:none;border-bottom:1px dotted rgba(0,212,255,0.3)}
+.diagram{background:#0a0e1a;border:1px solid rgba(123,97,255,0.25);border-radius:10px;padding:24px;margin:20px 0;font-family:"SF Mono",Menlo,monospace;font-size:0.78rem;line-height:1.7;color:#a0a4b8;overflow-x:auto;white-space:pre}
+.combo{background:linear-gradient(135deg,rgba(0,212,255,0.06),rgba(123,97,255,0.06));border:1px solid rgba(0,212,255,0.2);border-radius:12px;padding:26px 26px;margin:36px 0}
+.combo h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.combo p{margin-bottom:8px;color:#d8d6e8;font-size:0.92rem}
+.thinking{margin:36px 0}
+.thinking h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.thinking details{background:rgba(10,14,26,0.4);border:1px solid rgba(0,212,255,0.18);border-radius:8px;padding:12px 16px;margin:10px 0;transition:all 0.2s}
+.thinking details[open]{background:rgba(0,212,255,0.06);border-color:rgba(0,212,255,0.4)}
+.thinking summary{cursor:pointer;color:#7be9d4;font-weight:600;font-size:0.93rem;list-style:none;outline:none;line-height:1.55}
+.thinking summary::-webkit-details-marker{display:none}
+.thinking summary::before{content:"▸ ";color:#00d4ff;font-family:monospace;display:inline-block;width:1.2em}
+.thinking details[open] summary::before{content:"▾ "}
+.thinking summary:hover{color:#fff}
+.thinking details > div{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(0,212,255,0.2);color:#d8d6e8;font-size:0.9rem;line-height:1.75}
+.thinking details > div code{color:#7be9d4;background:rgba(0,0,0,0.3);padding:1px 5px;border-radius:3px;font-size:0.85rem}
+footer{text-align:center;padding:50px 0 12px;font-size:0.82rem;color:#6a6e88}
+@media(max-width:600px){header h1{font-size:1.5rem}.section{padding:20px 18px}.section h2{font-size:1.15rem}.diagram{font-size:0.62rem}}
+.crossx{background:rgba(255,110,196,0.05);border:1px solid rgba(255,110,196,0.25);border-radius:12px;padding:22px 24px;margin:36px 0}
+.crossx h3{color:#ff6ec4;font-size:0.95rem;letter-spacing:2px;margin-bottom:10px;font-family:"SF Mono",Menlo,monospace}
+.crossx ul{list-style:none;margin:0;padding:0}
+.crossx li{margin:12px 0;color:#d8d6e8;font-size:0.92rem;line-height:1.75}
+.crossx b{color:#ffb3e0}
+.tk{margin:36px 0}
+.tk h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.takeaways{counter-reset:tk;list-style:none;margin:0;padding:0;border:1px solid rgba(0,212,255,0.25);border-radius:12px;background:rgba(0,212,255,0.04)}
+.takeaways li{counter-increment:tk;position:relative;margin:0;padding:11px 18px 11px 52px;border-top:1px solid rgba(0,212,255,0.12);font-size:0.93rem;line-height:1.75;color:#d8d6e8}
+.takeaways li:first-child{border-top:none}
+.takeaways li::before{content:counter(tk,decimal-leading-zero);position:absolute;left:18px;top:12px;font-family:"SF Mono",Menlo,monospace;font-size:0.78rem;color:#00d4ff}
+.section table{width:100%;border-collapse:collapse;margin:14px 0;font-size:0.88rem}.section th,.section td{border:1px solid rgba(255,255,255,0.1);padding:8px 10px;text-align:left;vertical-align:top;color:#d8d6e8}.section th{color:#ffd166;font-family:"SF Mono",Menlo,monospace;font-size:0.8rem;background:rgba(0,212,255,0.05)}.combo ol{margin:0 0 0 20px}.combo li{margin-bottom:9px;color:#d8d6e8;font-size:0.93rem}.combo li b{color:#ffd166}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<span class="week-tag">SKILL 36 / FRONTEND · ROUNDUP</span>
+<h1>前端设计与 UI 类 Skills 榜单</h1>
+<h2>审美约束 · 设计稿接入 · 审计与验收——三种东西，别用一把尺子量</h2>
+<div class="date">2026-12-16 · BigCat</div>
+<p class="pitch">让 agent 写前端，最常见的两句抱怨是「一眼 AI 味」和「跟设计稿不像」。<strong>这两个病要用不同的药，药也分三类。</strong>下面点名 9 个真实可装的条目，每个给链接、装法与「什么时候别装」。</p>
+</header>
+<div class="xref">
+<a href="coding-skills-roundup-skill1.html">同系列 → Skill 1 编码类榜单</a> · <a href="playwright-mcp-skill11.html">Skill 11 浏览器自动化 MCP</a> · <a href="brand-guidelines-skill15.html">Skill 15 品牌与风格类 Skill</a>
+</div>
+<div class="intro">
+<h3>// WHY THIS MATTERS</h3>
+<p>编码类 skill 有测试当裁判，办公类有「文件坏没坏」当裁判，前端<strong>两头都缺</strong>：好不好看没有 oracle（客观判据），像不像设计稿也只能肉眼比。Anthropic 的前端美学 cookbook 说得很直白：不加引导时，模型倾向于产出白底紫色的简单设计——用户管这叫「AI slop」。本类工具就是围着这两个缺口长出来的，所以先按缺口分组，再谈装哪个。</p>
+</div>
+<!-- ============ 1 ============ -->
+<div class="section">
+<span class="num">// 01</span>
+<h2>选品表：9 个条目，分三类</h2>
+<div class="claim">论断：审美约束型治「AI 味」，接入型治「不像设计稿」，审计验收型给前两者当裁判。</div>
+<div class="diagram">类别      条目                                       替你干掉什么             别装的时候
+──────────────────────────────────────────────────────────────────────────────────
+审美约束  ① frontend-design（Anthropic 官方）       默认配色与模板化布局      已有设计系统
+设计稿    ② Figma MCP（Figma 官方，远程）           截图喂模型再猜间距        View 座席只有 20 次/月
+接入      ③ Framelink（GLips/Figma-Context-MCP）    官方 server 的座席门槛    团队禁止个人 token
+          ④ shadcn MCP（shadcn/ui 官方）            翻文档抄组件              不用 shadcn
+审计      ⑤ react-best-practices（Vercel）          瀑布请求与包体积问题      不是 React / Next
+          ⑥ web-design-guidelines（Vercel）         人工过可访问性清单        纯原型、不上线
+验收      ⑦ microsoft/playwright-mcp                手动点页面验交互          编码 agent 用 CLI 更省
+          ⑧ ChromeDevTools/chrome-devtools-mcp      手动录性能、看控制台      页面含敏感数据
+          ⑨ anthropics/skills · webapp-testing      每次现写测试脚本          已有 E2E 套件</div>
+<h3>装法</h3>
+<pre><code><span class="tag-com"># ① 官方插件市场</span>
+/plugin install frontend-design@claude-plugins-official
+
+<span class="tag-com"># ② Figma：插件（带 skills）或只接 server</span>
+claude plugin install figma@claude-plugins-official
+claude mcp add --transport http figma https://mcp.figma.com/mcp
+
+<span class="tag-com"># ③ 写进 MCP 配置的 args（需 Figma 个人访问令牌）</span>
+npx -y figma-developer-mcp --figma-api-key=YOUR-KEY --stdio
+
+<span class="tag-com"># ④ shadcn</span>
+pnpm dlx shadcn@latest mcp init --client claude
+
+<span class="tag-com"># ⑤⑥ Vercel 整仓（8 个 skill，按需保留）</span>
+npx skills add vercel-labs/agent-skills
+
+<span class="tag-com"># ⑦⑧ 浏览器</span>
+claude mcp add playwright npx @playwright/mcp@latest
+/plugin marketplace add ChromeDevTools/chrome-devtools-mcp
+/plugin install chrome-devtools-mcp@chrome-devtools-plugins
+
+<span class="tag-com"># ⑨</span>
+/plugin install example-skills@anthropic-agent-skills</code></pre>
+<h3>逐条：替你干掉什么 · 什么时候别装</h3>
+<ul>
+<li><strong><a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank">frontend-design</a></strong>（Anthropic；作者 Prithvi Rajasekaran、Alexander Bricken）— 先写计划再写码：4–6 个具名色值、字体角色、ASCII 线框，自查一遍「是不是默认值」再动手。现版本点名要躲的不只紫色渐变，还有奶油底配赤陶色、近黑底配荧光绿、每张卡片同一道软阴影、全大写小标签。<strong>别装</strong>：已有设计系统和品牌规范——它鼓励「大胆选择」，会和你的 token 打架。</li>
+<li><strong><a href="https://developers.figma.com/docs/figma-mcp-server/" target="_blank">Figma MCP</a></strong>（官方；远程 <code>https://mcp.figma.com/mcp</code>）— 直接读 frame 的结构、变量与组件，还能写回画布。<strong>别装</strong>：你只有 View / Collab 座席——据 Figma 文档「Rate limits &amp; access」页（2026-12 读取），这类座席每月只有 20 次调用；Professional 的 Dev / Full 座席是每天 200 次。</li>
+<li><strong><a href="https://github.com/GLips/Figma-Context-MCP" target="_blank">Framelink MCP for Figma</a></strong>（MIT；据 GitHub 仓库页 2026-12 约 16.4k 星）— 社区方案，走 Figma REST API 并<strong>裁剪返回</strong>，只留布局与样式。替你绕开座席门槛。<strong>别装</strong>：公司不允许把个人令牌写进配置；需要写回画布。</li>
+<li><strong><a href="https://ui.shadcn.com/docs/mcp" target="_blank">shadcn MCP</a></strong>（官方）— 浏览、搜索、安装 registry 里的组件，支持私有 registry 与 <code>@namespace</code>。替你干掉「抄错版本的组件代码」。<strong>别装</strong>：项目不用 shadcn/ui。</li>
+<li><strong><a href="https://github.com/vercel-labs/agent-skills" target="_blank">vercel-labs/agent-skills · react-best-practices</a></strong>（MIT；据仓库页 2026-12 约 36k 星）— Vercel 工程团队按影响排序的 40+ 条 React / Next.js 性能规则。<strong>别装</strong>：不写 React。</li>
+<li><strong>同仓 · web-design-guidelines</strong>— 100+ 条规则、11 类（可访问性、性能、UX），按 <code>file:line</code> 输出问题。值得抄的设计：规则文件<strong>随包打进 <code>references/</code></strong> 并钉住上游 commit 与 SHA-256，明写「不要从网络拉规则」。<strong>别装</strong>：一次性原型。</li>
+<li><strong><a href="https://github.com/microsoft/playwright-mcp" target="_blank">microsoft/playwright-mcp</a></strong>（Apache-2.0；据仓库页 2026-12 约 41k 星）— 用可访问性快照而非截图操作页面。<strong>别装的理由写在它自己 README 里</strong>：编码 agent 用 CLI＋skills 更省 token。</li>
+<li><strong><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank">ChromeDevTools/chrome-devtools-mcp</a></strong>（BSD-3-Clause；据仓库页 2026-12 约 64k 星）— 录性能 trace、看网络请求与带 source map 的控制台。<strong>别装</strong>：页面里有敏感数据——README 提醒 MCP 客户端能读改浏览器内容，且默认上报使用统计（<code>--no-usage-statistics</code> 关掉）。</li>
+<li><strong><a href="https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md" target="_blank">anthropics/skills · webapp-testing</a></strong>（官方）— 用 Playwright 脚本测本地 web 应用、截图、看日志。<strong>别装</strong>：仓库里已有成型的 E2E 套件，直接让 agent 跑那套。</li>
+</ul>
+<div class="fail"><strong>认名字。</strong>「Figma MCP」至少指两样东西：Figma 官方远程 server 与社区的 Framelink（npm 包名 <code>figma-developer-mcp</code>）。frontend-design 的插件版已从 <code>anthropics/claude-code</code> 迁到 <code>anthropics/claude-plugins-official</code>，旧路径 404。</div>
+</div>
+<!-- ============ 2 ============ -->
+<div class="section">
+<span class="num">// 02</span>
+<h2>为什么三类不能混着比</h2>
+<div class="claim">论断：三类的输入和失败模式完全不同；拿星数横比，Chrome DevTools MCP 会「赢」一个它根本不参赛的项目。</div>
+<div class="diagram">审美约束型  输入：一句需求          失败：换一种可预测的「AI 味」
+            比什么：计划阶段能不能被你改
+设计稿接入  输入：Figma frame       失败：图层乱 → 还原失真；配额耗尽
+            比什么：座席与配额 · 只读还是能写回
+审计验收型  输入：已写好的代码/页面  失败：规则全过，页面仍然难看
+            比什么：规则是否钉版本 · 输出能否定位到行</div>
+<p>关键关系是<strong>互补而非替代</strong>：frontend-design 与 Figma MCP 解决的是「从哪里来」，Vercel 两件套和 Playwright / DevTools 解决的是「交出去前谁来验」。有设计稿时，frontend-design 反而该关——设计决策已经做完了。</p>
+</div>
+<!-- ============ 3 ============ -->
+<div class="section">
+<span class="num">// 03</span>
+<h2>打开 SKILL.md / README 三分钟验货</h2>
+<div class="claim">论断：前端类有五个专属判据，前两条是别的分类里少见的。</div>
+<ul>
+<li><strong>① 有没有「先出计划」这一步？</strong>frontend-design 要求先交色值与线框再写码——你能在最便宜的时候否决。直接吐代码的审美型 skill，改起来贵十倍。</li>
+<li><strong>② 规则钉没钉版本？</strong>web-design-guidelines 把上游 commit 和 SHA-256 写进 SKILL.md；每次现拉网页的规则，同一段代码今天过、明天不过。</li>
+<li><strong>③ 配额与座席。</strong>接入型先查调用上限：Figma 官方按座席分档，Framelink 走你的个人令牌。按每天要还原几个 frame 算。</li>
+<li><strong>④ 只读还是能写？</strong>Figma 远程 server 能写画布，Chrome DevTools MCP 能改页面。写权限按最坏情况算。</li>
+<li><strong>⑤ 输出能不能定位？</strong>审计类只认 <code>file:line</code> 这种能直接改的输出；「整体可访问性一般」等于没说。</li>
+</ul>
+<p><strong>在已点名的候选里取舍</strong>：有 Dev / Full 座席 → 官方 Figma MCP；只有 View 座席 → Framelink；写 React → Vercel 两件套全留，否则只留 web-design-guidelines；验收用 Claude Code → 先试 Playwright CLI，需要性能 trace 再加 DevTools MCP。</p>
+</div>
+<!-- ============ 4 ============ -->
+<div class="section">
+<span class="num">// 04</span>
+<h2>诚实的代价</h2>
+<div class="claim">论断：这一类最贵的不是 token，是「看起来做完了」。</div>
+<h3>① 规则叠加的 context 税</h3>
+<p>Vercel 一个仓就有 8 个 skill，两件套合计 140+ 条规则；再接 Figma、shadcn、Playwright、DevTools 四个 server，工具定义常驻。只装你这个项目真用到的：不写 React Native 就删 <code>react-native-guidelines</code>。</p>
+<h3>② 审美型会制造新的同质化</h3>
+<p>frontend-design 的「避坑清单」本身也会变成新的众数：所有装了它的人都躲开同一批配色，于是落到同一批「不像 AI」的配色上。它是去掉最差的默认，不是替你有品味。</p>
+<h3>③ 接入型只能还原图层，还原不了意图</h3>
+<p>设计师用绝对定位堆出来的 frame，MCP 读到的就是一堆绝对定位；复杂交互和动效 Figma 本来就不描述，仍得手写。</p>
+<div class="fail"><strong>④ 没有 oracle 时的近似验收。</strong>Playwright 截图对比与 web-design-guidelines 的可访问性检查，能证明「没坏、可用」，<strong>证明不了「好看」</strong>。最后一关仍是人眼——把它写进流程，别假装自动化覆盖了。</div>
+<div class="res">来源：<a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/" target="_blank">Figma · Rate limits &amp; access</a> · <a href="https://github.com/vercel-labs/agent-skills" target="_blank">vercel-labs/agent-skills README</a> · <a href="https://github.com/microsoft/playwright-mcp" target="_blank">playwright-mcp README 的 CLI＋SKILLS 建议</a>（均据各页 2026-12 读取）</div>
+</div>
+<div class="crossx">
+<h3>// 越界 · 跨学科的联想</h3>
+<ul>
+<li><b>生物进化 · 趋同演化</b>：鲨鱼和海豚没有近亲关系，却长出同样的流线体型——同一种水动力压力把它们推到同一个解。「AI 味」也是趋同：无数模型对同一分布取众数，落到白底紫色。不像的地方在于，海豚的流线型是被环境筛过的好解，AI 的众数只是「最常见」，未必是好解。</li>
+<li><b>心理学 · 单纯曝光效应</b>：Zajonc 1968 年发现，人对反复见过的刺激评价更高。模板化页面看着「顺眼」，部分只是因为见多了；所以「看起来还行」不能当验收标准。</li>
+<li><b>格式塔心理学 · 知觉分组</b>：Wertheimer 1923 年整理的接近、相似等分组律说明，人眼按视觉关系把元素归组。Figma 图层树却按设计师的操作历史组织——两者对不上时，读图层的 MCP 就会还原失真。</li>
+<li><b>禅宗 · 指月</b>：「以手指月，指非月也。」设计稿是指向产品意图的手指；把 frame 读得再精确，读到的也是手指的形状。</li>
+<li><b>经济学 · 古德哈特定律</b>：Goodhart 1975 年指出，指标一旦被当成目标就不再可靠。100+ 条审计规则全过，就是那个容易被优化掉意义的指标。</li>
+</ul>
+</div>
+<div class="tk">
+<h3>// 十条要点</h3>
+<ol class="takeaways">
+<li>前端类工具分三类：审美约束型、设计稿接入型、审计验收型，三者互补而不能横比。</li>
+<li>Anthropic 的 frontend-design 要求先交 4–6 个色值、字体角色和线框再写代码。</li>
+<li>已有设计系统或设计稿时，审美约束型 skill 应该关掉，因为设计决策已经做完。</li>
+<li>Figma 官方 MCP 的 View / Collab 座席每月只有 20 次调用，Dev / Full 座席才够日常用。</li>
+<li>Framelink（figma-developer-mcp）走个人令牌并裁剪 API 返回，可绕开 Figma 座席门槛。</li>
+<li>Vercel 的 web-design-guidelines 把规则随包打入并钉住上游 commit 与 SHA-256，保证审计结果可复现。</li>
+<li>审计类 skill 的输出应能定位到 file:line，否则无法直接修改。</li>
+<li>playwright-mcp 的 README 自己建议编码 agent 改用 CLI＋skills，以节省工具定义与快照的 token。</li>
+<li>设计稿接入只能还原图层结构，还原不了意图；复杂交互与动效仍需手写。</li>
+<li>截图对比与可访问性检查只能证明页面可用，证明不了好看，最后一关仍是人眼。</li>
+</ol>
+</div>
+<div class="combo">
+<h3>// 一页选购卡</h3>
+<p><strong>先装这三个</strong>：① <code>frontend-design</code>（没有设计稿的新页面）——<code>/plugin install frontend-design@claude-plugins-official</code>。② <code>vercel-labs/agent-skills</code> 里的 <code>web-design-guidelines</code>——交付前过一遍可访问性与 UX。③ <code>microsoft/playwright-mcp</code>（或它推荐的 Playwright CLI）——让 agent 自己点一遍页面、截图回看。</p>
+<p><strong>按需再加</strong>：有 Dev / Full 座席 → Figma 官方 MCP；只有 View 座席 → Framelink；用 shadcn/ui → shadcn MCP；写 React → <code>react-best-practices</code>；要查性能 → <code>chrome-devtools-mcp</code>。</p>
+<p><strong>明确别装</strong>：有设计系统还开 frontend-design · Playwright MCP 与 DevTools MCP 同时常驻 · Vercel 整仓 8 个 skill 原样全留。</p>
+</div>
+<div class="glossary">
+<h3>// 术语表</h3>
+<dl>
+<dt>AI slop</dt><dd>用户对模型默认审美的称呼：白底紫色、雷同卡片、到处渐变。</dd>
+<dt>oracle</dt><dd>能客观判对错的裁判，如测试是否通过。前端「好不好看」没有 oracle。</dd>
+<dt>design token</dt><dd>设计系统里具名的颜色、间距、字号等变量，设计稿和代码共用同一套名字。</dd>
+<dt>registry（shadcn）</dt><dd>按 shadcn 规范发布的组件仓库，可公开、私有或第三方。</dd>
+<dt>可访问性快照</dt><dd>浏览器给读屏软件用的结构化页面树，比截图省 token、也更稳定。</dd>
+<dt>座席（seat）</dt><dd>Figma 的账号权限档位：View / Collab / Dev / Full，决定 MCP 调用配额。</dd>
+</dl>
+</div>
+<div class="thinking">
+<h3>// 三个想不通的地方</h3>
+<details><summary>frontend-design 自己也有避坑清单，它会不会变成新的 AI 味？</summary><div>会，而且现版本已经在应对这件事：清单从早期 cookbook 里的「别用 Inter、别用紫白」扩到奶油底赤陶色、近黑底荧光绿等一批新的高频组合——这些恰恰是「躲开紫色之后」大家又撞上的地方。所以它更像一张持续更新的黑名单，而不是品味本身。真正的解药是它流程里那一步：<strong>先交计划、由你否决</strong>。</div></details>
+<details><summary>有了 Figma MCP，为什么还要截图对比？</summary><div>因为 MCP 只保证输入是对的，不保证输出是对的。它把 frame 的结构与变量交给模型，模型照样可能把间距写错、把断点漏掉。<code>webapp-testing</code> 或 Playwright 截图回看，是把「读到了」变成「做对了」的那一环。</div></details>
+<details><summary>为什么 Playwright 官方会劝编码 agent 别用自家 MCP？</summary><div>README 的理由是 token：MCP 要常驻大段工具定义，还会回传冗长的可访问性树；编码 agent 本来就能跑命令，用 CLI 加 skill 按需调用更省。推论适用于整张表：<strong>agent 能跑 shell 时，先问一句「这个 server 能不能换成一条命令」</strong>。</div></details>
+</div>
+<div class="refs">
+<h3>// 延伸阅读</h3>
+<ul>
+<li><a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank">anthropics/skills · frontend-design</a> 与 <a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design" target="_blank">插件版</a>（官方，2026-12 读取）</li>
+<li><a href="https://github.com/anthropics/claude-cookbooks/blob/main/coding/prompting_for_frontend_aesthetics.ipynb" target="_blank">Claude Cookbooks · Prompting for frontend aesthetics</a> — 「AI slop」与紫白默认的出处</li>
+<li><a href="https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/" target="_blank">Figma · Remote server installation</a> 与 <a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/" target="_blank">Rate limits &amp; access</a>（官方，2026-12 读取）</li>
+<li><a href="https://github.com/GLips/Figma-Context-MCP" target="_blank">GLips/Figma-Context-MCP</a>（Framelink，据仓库页 2026-12 约 16.4k 星）</li>
+<li><a href="https://ui.shadcn.com/docs/mcp" target="_blank">shadcn/ui · MCP Server</a>（官方）</li>
+<li><a href="https://github.com/vercel-labs/agent-skills" target="_blank">vercel-labs/agent-skills</a> 与 <a href="https://github.com/vercel-labs/web-interface-guidelines" target="_blank">web-interface-guidelines</a>（据仓库页 2026-12 约 36k 星）</li>
+<li><a href="https://github.com/microsoft/playwright-mcp" target="_blank">microsoft/playwright-mcp</a>（据仓库页 2026-12 约 41k 星）</li>
+<li><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank">ChromeDevTools/chrome-devtools-mcp</a>（据仓库页 2026-12 约 64k 星）</li>
+<li><a href="https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md" target="_blank">anthropics/skills · webapp-testing</a>（官方）</li>
+</ul>
+</div>
+<footer>BigCat · Super Individual · Skill 36 · 2026-12-16</footer>
+</div>
+<script src="https://hub.cissychen.com/comments.js" defer></script>
+<script src="https://hub.cissychen.com/search.js" defer></script>
+<script src="https://hub.cissychen.com/index-button.js" defer></script>
+<script src="https://hub.cissychen.com/i18n-tts.js" defer></script>
+</body></html>

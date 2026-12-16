@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Skill 36 · Frontend &amp; UI Skills Roundup — Super Individual</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"SF Pro Display","Noto Sans SC",sans-serif;background:linear-gradient(135deg,#1a0b2e 0%,#16213e 50%,#0a0e1a 100%);color:#e8e6f5;line-height:1.75;min-height:100vh}
+.container{max-width:780px;margin:0 auto;padding:24px 20px 80px}
+header{text-align:center;padding:60px 0 28px}
+.week-tag{display:inline-block;font-size:0.78rem;color:#00d4ff;font-family:"SF Mono",Menlo,monospace;letter-spacing:2px;border:1px solid rgba(0,212,255,0.4);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+header h1{font-size:1.95rem;font-weight:800;background:linear-gradient(135deg,#ff6ec4 0%,#7b61ff 50%,#00d4ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;line-height:1.3}
+header h2{font-size:1rem;color:#a0a4b8;margin-top:8px;font-weight:400;letter-spacing:1px}
+header .date{font-size:0.82rem;color:#6a6e88;margin-top:14px;font-family:"SF Mono",Menlo,monospace}
+header .pitch{margin-top:20px;font-size:0.95rem;color:#ff6ec4;font-style:italic}
+.xref{display:block;text-align:center;margin:0 0 8px;font-size:0.85rem}
+.xref a{color:#00d4ff;text-decoration:none;border-bottom:1px dotted rgba(0,212,255,0.4)}
+.intro{background:rgba(123,97,255,0.08);border-left:3px solid #7b61ff;padding:20px 22px;border-radius:8px;margin:36px 0;font-size:0.96rem}
+.intro h3{font-size:0.85rem;color:#7b61ff;letter-spacing:2px;margin-bottom:10px;font-family:"SF Mono",Menlo,monospace}
+.section{margin:48px 0;background:rgba(255,255,255,0.03);padding:28px 26px;border-radius:12px;border:1px solid rgba(255,255,255,0.06)}
+.section .num{display:inline-block;font-size:0.78rem;color:#00d4ff;font-family:"SF Mono",Menlo,monospace;letter-spacing:2px;margin-bottom:8px}
+.section h2{font-size:1.35rem;color:#fff;margin-bottom:6px;font-weight:700;line-height:1.35}
+.section .claim{font-size:0.95rem;color:#ff6ec4;font-style:italic;margin-bottom:20px;border-bottom:1px dashed rgba(255,110,196,0.2);padding-bottom:14px}
+.section h3{font-size:0.95rem;color:#7b61ff;margin:22px 0 10px;letter-spacing:1px;font-family:"SF Mono",Menlo,monospace}
+.section p{margin-bottom:12px;color:#d8d6e8;font-size:0.95rem}
+.section ul,.section ol{margin:8px 0 14px 20px}
+.section li{margin-bottom:6px;color:#d8d6e8;font-size:0.94rem}
+pre{background:#0a0e1a;border:1px solid rgba(0,212,255,0.18);border-radius:8px;padding:16px 18px;overflow-x:auto;margin:14px 0;font-size:0.82rem;line-height:1.6}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;color:#7be9d4}
+pre code{color:#d8e8e8}
+.tag-claude{color:#ff6ec4}.tag-gpt{color:#7be9d4}.tag-key{color:#ffd166}.tag-com{color:#6a6e88}
+.fail{background:rgba(255,87,87,0.08);border-left:3px solid #ff5757;padding:12px 16px;border-radius:6px;margin:14px 0;font-size:0.9rem}
+.fail strong{color:#ff8a8a}
+.res{font-size:0.86rem;color:#a0a4b8;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06)}
+.res a{color:#00d4ff;text-decoration:none;border-bottom:1px dotted rgba(0,212,255,0.4)}
+.glossary{background:rgba(0,212,255,0.05);border-radius:10px;padding:22px 24px;margin:36px 0;border:1px solid rgba(0,212,255,0.15)}
+.glossary h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.glossary dl{font-size:0.9rem}
+.glossary dt{color:#ffd166;font-family:"SF Mono",Menlo,monospace;margin-top:10px;font-size:0.85rem}
+.glossary dd{color:#d8d6e8;margin-left:0;margin-top:2px}
+.refs{margin-top:30px}
+.refs h3{color:#7b61ff;font-size:0.9rem;letter-spacing:2px;margin-bottom:12px;font-family:"SF Mono",Menlo,monospace}
+.refs ul{list-style:none;margin-left:0}
+.refs li{margin-bottom:8px;font-size:0.88rem}
+.refs a{color:#00d4ff;text-decoration:none;border-bottom:1px dotted rgba(0,212,255,0.3)}
+.diagram{background:#0a0e1a;border:1px solid rgba(123,97,255,0.25);border-radius:10px;padding:24px;margin:20px 0;font-family:"SF Mono",Menlo,monospace;font-size:0.78rem;line-height:1.7;color:#a0a4b8;overflow-x:auto;white-space:pre}
+.combo{background:linear-gradient(135deg,rgba(0,212,255,0.06),rgba(123,97,255,0.06));border:1px solid rgba(0,212,255,0.2);border-radius:12px;padding:26px 26px;margin:36px 0}
+.combo h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.combo p{margin-bottom:8px;color:#d8d6e8;font-size:0.92rem}
+.thinking{margin:36px 0}
+.thinking h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.thinking details{background:rgba(10,14,26,0.4);border:1px solid rgba(0,212,255,0.18);border-radius:8px;padding:12px 16px;margin:10px 0;transition:all 0.2s}
+.thinking details[open]{background:rgba(0,212,255,0.06);border-color:rgba(0,212,255,0.4)}
+.thinking summary{cursor:pointer;color:#7be9d4;font-weight:600;font-size:0.93rem;list-style:none;outline:none;line-height:1.55}
+.thinking summary::-webkit-details-marker{display:none}
+.thinking summary::before{content:"▸ ";color:#00d4ff;font-family:monospace;display:inline-block;width:1.2em}
+.thinking details[open] summary::before{content:"▾ "}
+.thinking summary:hover{color:#fff}
+.thinking details > div{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(0,212,255,0.2);color:#d8d6e8;font-size:0.9rem;line-height:1.75}
+.thinking details > div code{color:#7be9d4;background:rgba(0,0,0,0.3);padding:1px 5px;border-radius:3px;font-size:0.85rem}
+footer{text-align:center;padding:50px 0 12px;font-size:0.82rem;color:#6a6e88}
+@media(max-width:600px){header h1{font-size:1.5rem}.section{padding:20px 18px}.section h2{font-size:1.15rem}.diagram{font-size:0.62rem}}
+.crossx{background:rgba(255,110,196,0.05);border:1px solid rgba(255,110,196,0.25);border-radius:12px;padding:22px 24px;margin:36px 0}
+.crossx h3{color:#ff6ec4;font-size:0.95rem;letter-spacing:2px;margin-bottom:10px;font-family:"SF Mono",Menlo,monospace}
+.crossx ul{list-style:none;margin:0;padding:0}
+.crossx li{margin:12px 0;color:#d8d6e8;font-size:0.92rem;line-height:1.75}
+.crossx b{color:#ffb3e0}
+.tk{margin:36px 0}
+.tk h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.takeaways{counter-reset:tk;list-style:none;margin:0;padding:0;border:1px solid rgba(0,212,255,0.25);border-radius:12px;background:rgba(0,212,255,0.04)}
+.takeaways li{counter-increment:tk;position:relative;margin:0;padding:11px 18px 11px 52px;border-top:1px solid rgba(0,212,255,0.12);font-size:0.93rem;line-height:1.75;color:#d8d6e8}
+.takeaways li:first-child{border-top:none}
+.takeaways li::before{content:counter(tk,decimal-leading-zero);position:absolute;left:18px;top:12px;font-family:"SF Mono",Menlo,monospace;font-size:0.78rem;color:#00d4ff}
+.section table{width:100%;border-collapse:collapse;margin:14px 0;font-size:0.88rem}.section th,.section td{border:1px solid rgba(255,255,255,0.1);padding:8px 10px;text-align:left;vertical-align:top;color:#d8d6e8}.section th{color:#ffd166;font-family:"SF Mono",Menlo,monospace;font-size:0.8rem;background:rgba(0,212,255,0.05)}.combo ol{margin:0 0 0 20px}.combo li{margin-bottom:9px;color:#d8d6e8;font-size:0.93rem}.combo li b{color:#ffd166}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<span class="week-tag">SKILL 36 / FRONTEND · ROUNDUP</span>
+<h1>Frontend &amp; UI Skills Roundup</h1>
+<h2>Taste constraints, design-file access, audit and verification: three kinds of tool, not one ruler</h2>
+<div class="date">2026-12-16 · BigCat</div>
+<p class="pitch">The two most common complaints about agent-written frontends are "it screams AI" and "it doesn't match the design." <strong>Those are two different illnesses, and the remedies come in three kinds.</strong> Below: 9 real, installable entries, each with a link, install steps, and when not to install it.</p>
+</header>
+<div class="xref">
+<a href="coding-skills-roundup-skill1.en.html">Series → Skill 1 Coding Roundup</a> · <a href="playwright-mcp-skill11.en.html">Skill 11 Browser Automation MCP</a> · <a href="brand-guidelines-skill15.en.html">Skill 15 Brand &amp; Style Skills</a>
+</div>
+<div class="intro">
+<h3>// WHY THIS MATTERS</h3>
+<p>Coding skills have tests as the referee; office skills have "is the file corrupted" as the referee. Frontend work <strong>lacks both</strong>: there is no oracle (objective judge) for whether it looks good, and "does it match the design" is an eyeball comparison. Anthropic's frontend aesthetics cookbook says it plainly: without guidance, the model tends toward simple designs with white and purple backgrounds, which users call "AI slop." The tools in this class grew around those two gaps, so group them by gap first, then decide what to install.</p>
+</div>
+<!-- ============ 1 ============ -->
+<div class="section">
+<span class="num">// 01</span>
+<h2>The shortlist: 9 entries in three groups</h2>
+<div class="claim">Claim: taste constraints treat "AI look," design-file access treats "doesn't match the mockup," and audit/verification tools referee both.</div>
+<div class="diagram">Group        Entry                                      What it removes            Skip when
+─────────────────────────────────────────────────────────────────────────────────────
+Taste        1 frontend-design (Anthropic)              default palettes, templates you have a design system
+Design file  2 Figma MCP (Figma, remote)                screenshot-and-guess       View seat: 20 calls/month
+access       3 Framelink (GLips/Figma-Context-MCP)      the official seat gate     personal tokens banned
+             4 shadcn MCP (shadcn/ui)                   copying components by hand not using shadcn
+Audit        5 react-best-practices (Vercel)            waterfalls, bundle bloat   not React / Next
+             6 web-design-guidelines (Vercel)           manual a11y checklist      throwaway prototype
+Verify       7 microsoft/playwright-mcp                 clicking through by hand   coding agent: CLI is cheaper
+             8 ChromeDevTools/chrome-devtools-mcp       manual traces, console     page holds sensitive data
+             9 anthropics/skills · webapp-testing       ad hoc test scripts        you already have E2E</div>
+<h3>Install</h3>
+<pre><code><span class="tag-com"># 1 official plugin marketplace</span>
+/plugin install frontend-design@claude-plugins-official
+
+<span class="tag-com"># 2 Figma: plugin (with skills) or server only</span>
+claude plugin install figma@claude-plugins-official
+claude mcp add --transport http figma https://mcp.figma.com/mcp
+
+<span class="tag-com"># 3 goes into your MCP config args (needs a Figma personal access token)</span>
+npx -y figma-developer-mcp --figma-api-key=YOUR-KEY --stdio
+
+<span class="tag-com"># 4 shadcn</span>
+pnpm dlx shadcn@latest mcp init --client claude
+
+<span class="tag-com"># 5 6 the whole Vercel repo (8 skills, keep what you need)</span>
+npx skills add vercel-labs/agent-skills
+
+<span class="tag-com"># 7 8 browsers</span>
+claude mcp add playwright npx @playwright/mcp@latest
+/plugin marketplace add ChromeDevTools/chrome-devtools-mcp
+/plugin install chrome-devtools-mcp@chrome-devtools-plugins
+
+<span class="tag-com"># 9</span>
+/plugin install example-skills@anthropic-agent-skills</code></pre>
+<h3>One by one: what it removes, when to skip it</h3>
+<ul>
+<li><strong><a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank">frontend-design</a></strong> (Anthropic; authors Prithvi Rajasekaran, Alexander Bricken). Plan before code: 4 to 6 named hex colors, type roles, an ASCII wireframe, then a self-check for "is this a default?" The current version names more than purple gradients: cream with terracotta, near-black with acid green, the same soft shadow on every card, all-caps eyebrow labels. <strong>Skip</strong> when you already have a design system: it encourages "bold choices" that will fight your tokens.</li>
+<li><strong><a href="https://developers.figma.com/docs/figma-mcp-server/" target="_blank">Figma MCP</a></strong> (official; remote at <code>https://mcp.figma.com/mcp</code>). Reads frame structure, variables and components, and can write back to the canvas. <strong>Skip</strong> if you only have a View or Collab seat: per Figma's "Rate limits &amp; access" page (read 2026-12), those seats get up to 20 calls per month; Dev and Full seats on Professional get 200 per day.</li>
+<li><strong><a href="https://github.com/GLips/Figma-Context-MCP" target="_blank">Framelink MCP for Figma</a></strong> (MIT; about 16.4k stars per the GitHub repo page, 2026-12). Community option that calls the Figma REST API and <strong>trims the response</strong> to layout and styling. Gets you around the seat gate. <strong>Skip</strong> when your company forbids personal tokens in config, or you need canvas writes.</li>
+<li><strong><a href="https://ui.shadcn.com/docs/mcp" target="_blank">shadcn MCP</a></strong> (official). Browse, search and install registry components, including private registries and <code>@namespace</code> entries. Removes "pasted a component from the wrong version." <strong>Skip</strong> if you don't use shadcn/ui.</li>
+<li><strong><a href="https://github.com/vercel-labs/agent-skills" target="_blank">vercel-labs/agent-skills · react-best-practices</a></strong> (MIT; about 36k stars per the repo page, 2026-12). 40+ React and Next.js performance rules from Vercel Engineering, ranked by impact. <strong>Skip</strong> if you don't write React.</li>
+<li><strong>Same repo · web-design-guidelines.</strong> 100+ rules across 11 categories (accessibility, performance, UX), reported as <code>file:line</code>. The design worth copying: the rule file is <strong>bundled into <code>references/</code></strong> and pinned to an upstream commit and SHA-256, with an explicit "do not fetch rules from the network." <strong>Skip</strong> for one-off prototypes.</li>
+<li><strong><a href="https://github.com/microsoft/playwright-mcp" target="_blank">microsoft/playwright-mcp</a></strong> (Apache-2.0; about 41k stars per the repo page, 2026-12). Drives pages through accessibility snapshots instead of screenshots. <strong>The reason to skip it is in its own README</strong>: coding agents save tokens with CLI plus skills.</li>
+<li><strong><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank">ChromeDevTools/chrome-devtools-mcp</a></strong> (BSD-3-Clause; about 64k stars per the repo page, 2026-12). Records performance traces, inspects network requests and source-mapped console output. <strong>Skip</strong> when the page holds sensitive data: the README warns MCP clients can read and modify browser content, and usage statistics are on by default (<code>--no-usage-statistics</code> turns them off).</li>
+<li><strong><a href="https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md" target="_blank">anthropics/skills · webapp-testing</a></strong> (official). Tests local web apps with Playwright scripts, captures screenshots, reads logs. <strong>Skip</strong> when the repo already has a mature E2E suite; have the agent run that.</li>
+</ul>
+<div class="fail"><strong>Check the names.</strong> "Figma MCP" means at least two things: Figma's official remote server and the community Framelink (npm package <code>figma-developer-mcp</code>). The frontend-design plugin moved from <code>anthropics/claude-code</code> to <code>anthropics/claude-plugins-official</code>; the old path is gone.</div>
+</div>
+<!-- ============ 2 ============ -->
+<div class="section">
+<span class="num">// 02</span>
+<h2>Why the three groups can't be compared head to head</h2>
+<div class="claim">Claim: inputs and failure modes differ completely; rank by stars and Chrome DevTools MCP "wins" a contest it isn't in.</div>
+<div class="diagram">Taste          input: a one-line brief       fails: a new, predictable "AI look"
+               compare: can you edit the plan stage
+Design access  input: a Figma frame          fails: messy layers → drift; quota runs out
+               compare: seats and quota · read-only or write-back
+Audit/verify   input: finished code or page  fails: every rule passes, page still ugly
+               compare: are rules pinned · does output point to a line</div>
+<p>The key relationship is <strong>complementary, not substitutable</strong>: frontend-design and Figma MCP decide where the design comes from; the Vercel pair plus Playwright and DevTools decide who checks it before it ships. When a mockup exists, frontend-design should be off: the design decisions are already made.</p>
+</div>
+<!-- ============ 3 ============ -->
+<div class="section">
+<span class="num">// 03</span>
+<h2>Three minutes with the SKILL.md or README</h2>
+<div class="claim">Claim: this class has five specific checks; the first two are rare elsewhere.</div>
+<ul>
+<li><strong>1. Is there a plan-first step?</strong> frontend-design hands you colors and a wireframe before code, so you can veto at the cheapest moment. A taste skill that emits code straight away costs ten times more to correct.</li>
+<li><strong>2. Are the rules pinned?</strong> web-design-guidelines records the upstream commit and SHA-256 in its SKILL.md. Rules fetched live from a web page can pass the same code today and fail it tomorrow.</li>
+<li><strong>3. Quota and seats.</strong> For design access, check call limits first: official Figma tiers by seat, Framelink runs on your personal token. Do the math against how many frames you build per day.</li>
+<li><strong>4. Read-only or write?</strong> The Figma remote server can write to the canvas; Chrome DevTools MCP can change the page. Price write access at its worst case.</li>
+<li><strong>5. Is the output locatable?</strong> For audits, only <code>file:line</code> output is actionable; "accessibility is so-so overall" says nothing.</li>
+</ul>
+<p><strong>Choosing among the named candidates</strong>: Dev or Full seat → official Figma MCP; View seat only → Framelink; writing React → keep both Vercel skills, otherwise only web-design-guidelines; verifying from Claude Code → try the Playwright CLI first and add DevTools MCP when you need performance traces.</p>
+</div>
+<!-- ============ 4 ============ -->
+<div class="section">
+<span class="num">// 04</span>
+<h2>The honest costs</h2>
+<div class="claim">Claim: the most expensive thing in this class isn't tokens, it's "looks done."</div>
+<h3>1. The context tax of stacked rules</h3>
+<p>The Vercel repo alone ships 8 skills, and the two used here carry 140+ rules; add Figma, shadcn, Playwright and DevTools servers and their tool definitions sit in context. Install only what this project uses: no React Native, delete <code>react-native-guidelines</code>.</p>
+<h3>2. Taste skills create a new sameness</h3>
+<p>frontend-design's avoid-list becomes a new mode in its own right: everyone who installs it dodges the same palettes and lands on the same "not-AI" palettes. It removes the worst defaults; it doesn't supply taste.</p>
+<h3>3. Design access restores layers, not intent</h3>
+<p>A frame built from absolute positioning reaches the model as absolute positioning. Complex interaction and motion aren't described in Figma in the first place, so they are still hand-written.</p>
+<div class="fail"><strong>4. Approximate acceptance without an oracle.</strong> Playwright screenshot comparison and web-design-guidelines accessibility checks prove "not broken, usable." <strong>They do not prove "good looking."</strong> The last gate is still a human eye; write that into the process instead of pretending automation covers it.</div>
+<div class="res">Sources: <a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/" target="_blank">Figma · Rate limits &amp; access</a> · <a href="https://github.com/vercel-labs/agent-skills" target="_blank">vercel-labs/agent-skills README</a> · <a href="https://github.com/microsoft/playwright-mcp" target="_blank">playwright-mcp README on CLI+SKILLS</a> (all read 2026-12)</div>
+</div>
+<div class="crossx">
+<h3>// Crossovers</h3>
+<ul>
+<li><b>Evolutionary biology · Convergent evolution</b>: sharks and dolphins are not close relatives, yet share the same streamlined body, pushed to one solution by the same hydrodynamic pressure. "AI look" is convergence too: countless models taking the mode of one distribution land on white and purple. The difference: the dolphin's shape was filtered by the environment as a good solution; the AI's mode is merely the most common one, not necessarily good.</li>
+<li><b>Psychology · Mere-exposure effect</b>: Zajonc (1968) found people rate repeatedly seen stimuli more favorably. Templated pages feel "fine" partly because we've seen them so often, so "looks okay" can't be the acceptance test.</li>
+<li><b>Gestalt psychology · Perceptual grouping</b>: Wertheimer's 1923 laws of proximity and similarity describe how the eye groups elements by visual relation. A Figma layer tree is organized by the designer's editing history instead; when the two disagree, a layer-reading MCP drifts.</li>
+<li><b>Zen · The finger pointing at the moon</b>: the finger is not the moon. A design file is a finger pointing at product intent; read the frame as precisely as you like and you still have the shape of the finger.</li>
+<li><b>Economics · Goodhart's law</b>: Goodhart (1975) observed that a measure pressed into service as a target stops being reliable. Passing 100+ audit rules is exactly the kind of measure that can be optimized hollow.</li>
+</ul>
+</div>
+<div class="tk">
+<h3>// Ten takeaways</h3>
+<ol class="takeaways">
+<li>Frontend tools fall into three groups: taste constraints, design-file access, and audit/verification; they complement each other and shouldn't be ranked together.</li>
+<li>Anthropic's frontend-design skill requires 4 to 6 named colors, type roles and a wireframe before any code is written.</li>
+<li>When a design system or mockup already exists, a taste-constraint skill should be off, because the design decisions are already made.</li>
+<li>Figma's official MCP gives View and Collab seats only 20 calls per month; Dev and Full seats are needed for daily use.</li>
+<li>Framelink (figma-developer-mcp) runs on a personal token and trims the Figma API response, sidestepping the seat gate.</li>
+<li>Vercel's web-design-guidelines bundles its rules and pins the upstream commit and SHA-256, so audit results are reproducible.</li>
+<li>An audit skill's output should point to file:line, or it can't be acted on directly.</li>
+<li>The playwright-mcp README itself advises coding agents to use CLI plus skills to save tokens on tool schemas and snapshots.</li>
+<li>Design-file access restores layer structure, not intent; complex interaction and motion still have to be hand-written.</li>
+<li>Screenshot comparison and accessibility checks prove a page is usable, not that it looks good; the last gate is a human eye.</li>
+</ol>
+</div>
+<div class="combo">
+<h3>// One-page buying card</h3>
+<p><strong>Install these three first</strong>: 1. <code>frontend-design</code> (new pages with no mockup): <code>/plugin install frontend-design@claude-plugins-official</code>. 2. <code>web-design-guidelines</code> from <code>vercel-labs/agent-skills</code>: one accessibility and UX pass before shipping. 3. <code>microsoft/playwright-mcp</code> (or the Playwright CLI it recommends): let the agent click through and screenshot its own work.</p>
+<p><strong>Add as needed</strong>: Dev or Full seat → official Figma MCP; View seat only → Framelink; using shadcn/ui → shadcn MCP; writing React → <code>react-best-practices</code>; performance work → <code>chrome-devtools-mcp</code>.</p>
+<p><strong>Don't</strong>: run frontend-design on top of a design system · keep Playwright MCP and DevTools MCP both resident · keep all 8 Vercel skills as shipped.</p>
+</div>
+<div class="glossary">
+<h3>// Glossary</h3>
+<dl>
+<dt>AI slop</dt><dd>Users' name for the model's default look: white and purple, identical cards, gradients everywhere.</dd>
+<dt>oracle</dt><dd>A referee that decides right and wrong objectively, such as a passing test. "Looks good" has none.</dd>
+<dt>design token</dt><dd>Named colors, spacing and type sizes in a design system, shared by the design file and the code.</dd>
+<dt>registry (shadcn)</dt><dd>A component source published to the shadcn spec: public, private or third-party.</dd>
+<dt>accessibility snapshot</dt><dd>The structured page tree browsers expose to screen readers; cheaper and steadier than screenshots.</dd>
+<dt>seat</dt><dd>Figma's permission tier (View, Collab, Dev, Full), which sets your MCP call quota.</dd>
+</dl>
+</div>
+<div class="thinking">
+<h3>// Three things I can't settle</h3>
+<details><summary>frontend-design has its own avoid-list. Won't that become the next AI look?</summary><div>Yes, and the current version is already responding: the list has grown from the early cookbook's "avoid Inter, avoid purple on white" to cream with terracotta, near-black with acid green and similar high-frequency combos, exactly where people landed after dodging purple. So it's a blocklist under constant revision, not taste itself. The real remedy is the step in its process: <strong>hand over a plan, let a human veto it</strong>.</div></details>
+<details><summary>With Figma MCP, why still compare screenshots?</summary><div>Because MCP guarantees correct input, not correct output. It hands frame structure and variables to the model; the model can still get spacing wrong or miss a breakpoint. <code>webapp-testing</code> or a Playwright screenshot review is the link that turns "read it" into "built it right."</div></details>
+<details><summary>Why does Playwright tell coding agents to skip its own MCP?</summary><div>The README's reason is tokens: MCP keeps large tool definitions resident and returns verbose accessibility trees, while a coding agent can already run commands, so CLI plus a skill on demand is cheaper. The lesson applies to the whole list: <strong>when the agent has a shell, ask whether this server could be one command instead</strong>.</div></details>
+</div>
+<div class="refs">
+<h3>// Further reading</h3>
+<ul>
+<li><a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank">anthropics/skills · frontend-design</a> and the <a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design" target="_blank">plugin version</a> (official, read 2026-12)</li>
+<li><a href="https://github.com/anthropics/claude-cookbooks/blob/main/coding/prompting_for_frontend_aesthetics.ipynb" target="_blank">Claude Cookbooks · Prompting for frontend aesthetics</a>: source of "AI slop" and the purple-on-white default</li>
+<li><a href="https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/" target="_blank">Figma · Remote server installation</a> and <a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/" target="_blank">Rate limits &amp; access</a> (official, read 2026-12)</li>
+<li><a href="https://github.com/GLips/Figma-Context-MCP" target="_blank">GLips/Figma-Context-MCP</a> (Framelink, about 16.4k stars per the repo page, 2026-12)</li>
+<li><a href="https://ui.shadcn.com/docs/mcp" target="_blank">shadcn/ui · MCP Server</a> (official)</li>
+<li><a href="https://github.com/vercel-labs/agent-skills" target="_blank">vercel-labs/agent-skills</a> and <a href="https://github.com/vercel-labs/web-interface-guidelines" target="_blank">web-interface-guidelines</a> (about 36k stars per the repo page, 2026-12)</li>
+<li><a href="https://github.com/microsoft/playwright-mcp" target="_blank">microsoft/playwright-mcp</a> (about 41k stars per the repo page, 2026-12)</li>
+<li><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank">ChromeDevTools/chrome-devtools-mcp</a> (about 64k stars per the repo page, 2026-12)</li>
+<li><a href="https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md" target="_blank">anthropics/skills · webapp-testing</a> (official)</li>
+</ul>
+</div>
+<footer>BigCat · Super Individual · Skill 36 · 2026-12-16</footer>
+</div>
+<script src="https://hub.cissychen.com/comments.js" defer></script>
+<script src="https://hub.cissychen.com/search.js" defer></script>
+<script src="https://hub.cissychen.com/index-button.js" defer></script>
+<script src="https://hub.cissychen.com/i18n-tts.js" defer></script>
+</body></html>
