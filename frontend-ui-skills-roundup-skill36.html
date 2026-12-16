@@ -77,8 +77,8 @@ footer{text-align:center;padding:50px 0 12px;font-size:0.82rem;color:#6a6e88}
 <div class="container">
 <header>
 <span class="week-tag">SKILL 36 / FRONTEND · ROUNDUP</span>
-<h1>前端设计与 UI 类 Skills 榜单</h1>
-<h2>审美约束 · 设计稿接入 · 审计与验收——三种东西，别用一把尺子量</h2>
+<h1 data-tts="58457ca8bfaf27bf">前端设计与 UI 类 Skills 榜单</h1>
+<h2 data-tts="3434128b3e4d4c33">审美约束 · 设计稿接入 · 审计与验收——三种东西，别用一把尺子量</h2>
 <div class="date">2026-12-16 · BigCat</div>
 <p class="pitch">让 agent 写前端，最常见的两句抱怨是「一眼 AI 味」和「跟设计稿不像」。<strong>这两个病要用不同的药，药也分三类。</strong>下面点名 9 个真实可装的条目，每个给链接、装法与「什么时候别装」。</p>
 </header>
@@ -86,13 +86,13 @@ footer{text-align:center;padding:50px 0 12px;font-size:0.82rem;color:#6a6e88}
 <a href="coding-skills-roundup-skill1.html">同系列 → Skill 1 编码类榜单</a> · <a href="playwright-mcp-skill11.html">Skill 11 浏览器自动化 MCP</a> · <a href="brand-guidelines-skill15.html">Skill 15 品牌与风格类 Skill</a>
 </div>
 <div class="intro">
-<h3>// WHY THIS MATTERS</h3>
+<h3 data-tts="16f228419fc3ccd4">// WHY THIS MATTERS</h3>
 <p>编码类 skill 有测试当裁判，办公类有「文件坏没坏」当裁判，前端<strong>两头都缺</strong>：好不好看没有 oracle（客观判据），像不像设计稿也只能肉眼比。Anthropic 的前端美学 cookbook 说得很直白：不加引导时，模型倾向于产出白底紫色的简单设计——用户管这叫「AI slop」。本类工具就是围着这两个缺口长出来的，所以先按缺口分组，再谈装哪个。</p>
 </div>
 <!-- ============ 1 ============ -->
 <div class="section">
 <span class="num">// 01</span>
-<h2>选品表：9 个条目，分三类</h2>
+<h2 data-tts="f0ce9738a9336e27">选品表：9 个条目，分三类</h2>
 <div class="claim">论断：审美约束型治「AI 味」，接入型治「不像设计稿」，审计验收型给前两者当裁判。</div>
 <div class="diagram">类别      条目                                       替你干掉什么             别装的时候
 ──────────────────────────────────────────────────────────────────────────────────
@@ -105,7 +105,7 @@ footer{text-align:center;padding:50px 0 12px;font-size:0.82rem;color:#6a6e88}
 验收      ⑦ microsoft/playwright-mcp                手动点页面验交互          编码 agent 用 CLI 更省
           ⑧ ChromeDevTools/chrome-devtools-mcp      手动录性能、看控制台      页面含敏感数据
           ⑨ anthropics/skills · webapp-testing      每次现写测试脚本          已有 E2E 套件</div>
-<h3>装法</h3>
+<h3 data-tts="3d93d6e82e445071">装法</h3>
 <pre><code><span class="tag-com"># ① 官方插件市场</span>
 /plugin install frontend-design@claude-plugins-official
 
@@ -129,7 +129,7 @@ claude mcp add playwright npx @playwright/mcp@latest
 
 <span class="tag-com"># ⑨</span>
 /plugin install example-skills@anthropic-agent-skills</code></pre>
-<h3>逐条：替你干掉什么 · 什么时候别装</h3>
+<h3 data-tts="8f0a58c6c98bba97">逐条：替你干掉什么 · 什么时候别装</h3>
 <ul>
 <li><strong><a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank">frontend-design</a></strong>（Anthropic；作者 Prithvi Rajasekaran、Alexander Bricken）— 先写计划再写码：4–6 个具名色值、字体角色、ASCII 线框，自查一遍「是不是默认值」再动手。现版本点名要躲的不只紫色渐变，还有奶油底配赤陶色、近黑底配荧光绿、每张卡片同一道软阴影、全大写小标签。<strong>别装</strong>：已有设计系统和品牌规范——它鼓励「大胆选择」，会和你的 token 打架。</li>
 <li><strong><a href="https://developers.figma.com/docs/figma-mcp-server/" target="_blank">Figma MCP</a></strong>（官方；远程 <code>https://mcp.figma.com/mcp</code>）— 直接读 frame 的结构、变量与组件，还能写回画布。<strong>别装</strong>：你只有 View / Collab 座席——据 Figma 文档「Rate limits &amp; access」页（2026-12 读取），这类座席每月只有 20 次调用；Professional 的 Dev / Full 座席是每天 200 次。</li>
@@ -146,7 +146,7 @@ claude mcp add playwright npx @playwright/mcp@latest
 <!-- ============ 2 ============ -->
 <div class="section">
 <span class="num">// 02</span>
-<h2>为什么三类不能混着比</h2>
+<h2 data-tts="6603da8c02d0ff23">为什么三类不能混着比</h2>
 <div class="claim">论断：三类的输入和失败模式完全不同；拿星数横比，Chrome DevTools MCP 会「赢」一个它根本不参赛的项目。</div>
 <div class="diagram">审美约束型  输入：一句需求          失败：换一种可预测的「AI 味」
             比什么：计划阶段能不能被你改
@@ -159,7 +159,7 @@ claude mcp add playwright npx @playwright/mcp@latest
 <!-- ============ 3 ============ -->
 <div class="section">
 <span class="num">// 03</span>
-<h2>打开 SKILL.md / README 三分钟验货</h2>
+<h2 data-tts="d4738020bc2fd6c6">打开 SKILL.md / README 三分钟验货</h2>
 <div class="claim">论断：前端类有五个专属判据，前两条是别的分类里少见的。</div>
 <ul>
 <li><strong>① 有没有「先出计划」这一步？</strong>frontend-design 要求先交色值与线框再写码——你能在最便宜的时候否决。直接吐代码的审美型 skill，改起来贵十倍。</li>
@@ -173,19 +173,19 @@ claude mcp add playwright npx @playwright/mcp@latest
 <!-- ============ 4 ============ -->
 <div class="section">
 <span class="num">// 04</span>
-<h2>诚实的代价</h2>
+<h2 data-tts="afe61fde1f1d61cc">诚实的代价</h2>
 <div class="claim">论断：这一类最贵的不是 token，是「看起来做完了」。</div>
-<h3>① 规则叠加的 context 税</h3>
+<h3 data-tts="79697ef06b2cc93d">① 规则叠加的 context 税</h3>
 <p>Vercel 一个仓就有 8 个 skill，两件套合计 140+ 条规则；再接 Figma、shadcn、Playwright、DevTools 四个 server，工具定义常驻。只装你这个项目真用到的：不写 React Native 就删 <code>react-native-guidelines</code>。</p>
-<h3>② 审美型会制造新的同质化</h3>
+<h3 data-tts="d82747825d4eed76">② 审美型会制造新的同质化</h3>
 <p>frontend-design 的「避坑清单」本身也会变成新的众数：所有装了它的人都躲开同一批配色，于是落到同一批「不像 AI」的配色上。它是去掉最差的默认，不是替你有品味。</p>
-<h3>③ 接入型只能还原图层，还原不了意图</h3>
+<h3 data-tts="af3873c92cbd0401">③ 接入型只能还原图层，还原不了意图</h3>
 <p>设计师用绝对定位堆出来的 frame，MCP 读到的就是一堆绝对定位；复杂交互和动效 Figma 本来就不描述，仍得手写。</p>
 <div class="fail"><strong>④ 没有 oracle 时的近似验收。</strong>Playwright 截图对比与 web-design-guidelines 的可访问性检查，能证明「没坏、可用」，<strong>证明不了「好看」</strong>。最后一关仍是人眼——把它写进流程，别假装自动化覆盖了。</div>
 <div class="res">来源：<a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/" target="_blank">Figma · Rate limits &amp; access</a> · <a href="https://github.com/vercel-labs/agent-skills" target="_blank">vercel-labs/agent-skills README</a> · <a href="https://github.com/microsoft/playwright-mcp" target="_blank">playwright-mcp README 的 CLI＋SKILLS 建议</a>（均据各页 2026-12 读取）</div>
 </div>
 <div class="crossx">
-<h3>// 越界 · 跨学科的联想</h3>
+<h3 data-tts="a341c585d6fbe024">// 越界 · 跨学科的联想</h3>
 <ul>
 <li><b>生物进化 · 趋同演化</b>：鲨鱼和海豚没有近亲关系，却长出同样的流线体型——同一种水动力压力把它们推到同一个解。「AI 味」也是趋同：无数模型对同一分布取众数，落到白底紫色。不像的地方在于，海豚的流线型是被环境筛过的好解，AI 的众数只是「最常见」，未必是好解。</li>
 <li><b>心理学 · 单纯曝光效应</b>：Zajonc 1968 年发现，人对反复见过的刺激评价更高。模板化页面看着「顺眼」，部分只是因为见多了；所以「看起来还行」不能当验收标准。</li>
@@ -195,7 +195,7 @@ claude mcp add playwright npx @playwright/mcp@latest
 </ul>
 </div>
 <div class="tk">
-<h3>// 十条要点</h3>
+<h3 data-tts="838bdb207d3d419b">// 十条要点</h3>
 <ol class="takeaways">
 <li>前端类工具分三类：审美约束型、设计稿接入型、审计验收型，三者互补而不能横比。</li>
 <li>Anthropic 的 frontend-design 要求先交 4–6 个色值、字体角色和线框再写代码。</li>
@@ -210,13 +210,13 @@ claude mcp add playwright npx @playwright/mcp@latest
 </ol>
 </div>
 <div class="combo">
-<h3>// 一页选购卡</h3>
+<h3 data-tts="576e2cbb054cb32d">// 一页选购卡</h3>
 <p><strong>先装这三个</strong>：① <code>frontend-design</code>（没有设计稿的新页面）——<code>/plugin install frontend-design@claude-plugins-official</code>。② <code>vercel-labs/agent-skills</code> 里的 <code>web-design-guidelines</code>——交付前过一遍可访问性与 UX。③ <code>microsoft/playwright-mcp</code>（或它推荐的 Playwright CLI）——让 agent 自己点一遍页面、截图回看。</p>
 <p><strong>按需再加</strong>：有 Dev / Full 座席 → Figma 官方 MCP；只有 View 座席 → Framelink；用 shadcn/ui → shadcn MCP；写 React → <code>react-best-practices</code>；要查性能 → <code>chrome-devtools-mcp</code>。</p>
 <p><strong>明确别装</strong>：有设计系统还开 frontend-design · Playwright MCP 与 DevTools MCP 同时常驻 · Vercel 整仓 8 个 skill 原样全留。</p>
 </div>
 <div class="glossary">
-<h3>// 术语表</h3>
+<h3 data-tts="eeb7358d933ee679">// 术语表</h3>
 <dl>
 <dt>AI slop</dt><dd>用户对模型默认审美的称呼：白底紫色、雷同卡片、到处渐变。</dd>
 <dt>oracle</dt><dd>能客观判对错的裁判，如测试是否通过。前端「好不好看」没有 oracle。</dd>
@@ -227,13 +227,13 @@ claude mcp add playwright npx @playwright/mcp@latest
 </dl>
 </div>
 <div class="thinking">
-<h3>// 三个想不通的地方</h3>
+<h3 data-tts="2438597c378ee1eb">// 三个想不通的地方</h3>
 <details><summary>frontend-design 自己也有避坑清单，它会不会变成新的 AI 味？</summary><div>会，而且现版本已经在应对这件事：清单从早期 cookbook 里的「别用 Inter、别用紫白」扩到奶油底赤陶色、近黑底荧光绿等一批新的高频组合——这些恰恰是「躲开紫色之后」大家又撞上的地方。所以它更像一张持续更新的黑名单，而不是品味本身。真正的解药是它流程里那一步：<strong>先交计划、由你否决</strong>。</div></details>
 <details><summary>有了 Figma MCP，为什么还要截图对比？</summary><div>因为 MCP 只保证输入是对的，不保证输出是对的。它把 frame 的结构与变量交给模型，模型照样可能把间距写错、把断点漏掉。<code>webapp-testing</code> 或 Playwright 截图回看，是把「读到了」变成「做对了」的那一环。</div></details>
 <details><summary>为什么 Playwright 官方会劝编码 agent 别用自家 MCP？</summary><div>README 的理由是 token：MCP 要常驻大段工具定义，还会回传冗长的可访问性树；编码 agent 本来就能跑命令，用 CLI 加 skill 按需调用更省。推论适用于整张表：<strong>agent 能跑 shell 时，先问一句「这个 server 能不能换成一条命令」</strong>。</div></details>
 </div>
 <div class="refs">
-<h3>// 延伸阅读</h3>
+<h3 data-tts="0f266460ee24b705">// 延伸阅读</h3>
 <ul>
 <li><a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank">anthropics/skills · frontend-design</a> 与 <a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design" target="_blank">插件版</a>（官方，2026-12 读取）</li>
 <li><a href="https://github.com/anthropics/claude-cookbooks/blob/main/coding/prompting_for_frontend_aesthetics.ipynb" target="_blank">Claude Cookbooks · Prompting for frontend aesthetics</a> — 「AI slop」与紫白默认的出处</li>
@@ -248,8 +248,8 @@ claude mcp add playwright npx @playwright/mcp@latest
 </div>
 <footer>BigCat · Super Individual · Skill 36 · 2026-12-16</footer>
 </div>
-<script src="https://hub.cissychen.com/comments.js" defer></script>
-<script src="https://hub.cissychen.com/search.js" defer></script>
-<script src="https://hub.cissychen.com/index-button.js" defer></script>
-<script src="https://hub.cissychen.com/i18n-tts.js" defer></script>
+<script defer="" src="https://hub.cissychen.com/comments.js"></script>
+<script defer="" src="https://hub.cissychen.com/search.js"></script>
+<script defer="" src="https://hub.cissychen.com/index-button.js"></script>
+<script defer="" src="https://hub.cissychen.com/i18n-tts.js"></script>
 </body></html>
