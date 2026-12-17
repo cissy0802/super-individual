@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Skill 37 · Figma MCP and the Design-to-Code Pipeline — Super Individual</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"SF Pro Display","Noto Sans SC",sans-serif;background:linear-gradient(135deg,#1a0b2e 0%,#16213e 50%,#0a0e1a 100%);color:#e8e6f5;line-height:1.75;min-height:100vh}
+.container{max-width:780px;margin:0 auto;padding:24px 20px 80px}
+header{text-align:center;padding:60px 0 28px}
+.week-tag{display:inline-block;font-size:0.78rem;color:#00d4ff;font-family:"SF Mono",Menlo,monospace;letter-spacing:2px;border:1px solid rgba(0,212,255,0.4);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+header h1{font-size:1.95rem;font-weight:800;background:linear-gradient(135deg,#ff6ec4 0%,#7b61ff 50%,#00d4ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;line-height:1.3}
+header h2{font-size:1rem;color:#a0a4b8;margin-top:8px;font-weight:400;letter-spacing:1px}
+header .date{font-size:0.82rem;color:#6a6e88;margin-top:14px;font-family:"SF Mono",Menlo,monospace}
+header .pitch{margin-top:20px;font-size:0.95rem;color:#ff6ec4;font-style:italic}
+.xref{display:block;text-align:center;margin:0 0 8px;font-size:0.85rem}
+.xref a{color:#00d4ff;text-decoration:none;border-bottom:1px dotted rgba(0,212,255,0.4)}
+.intro{background:rgba(123,97,255,0.08);border-left:3px solid #7b61ff;padding:20px 22px;border-radius:8px;margin:36px 0;font-size:0.96rem}
+.intro h3{font-size:0.85rem;color:#7b61ff;letter-spacing:2px;margin-bottom:10px;font-family:"SF Mono",Menlo,monospace}
+.section{margin:48px 0;background:rgba(255,255,255,0.03);padding:28px 26px;border-radius:12px;border:1px solid rgba(255,255,255,0.06)}
+.section .num{display:inline-block;font-size:0.78rem;color:#00d4ff;font-family:"SF Mono",Menlo,monospace;letter-spacing:2px;margin-bottom:8px}
+.section h2{font-size:1.35rem;color:#fff;margin-bottom:6px;font-weight:700;line-height:1.35}
+.section .claim{font-size:0.95rem;color:#ff6ec4;font-style:italic;margin-bottom:20px;border-bottom:1px dashed rgba(255,110,196,0.2);padding-bottom:14px}
+.section h3{font-size:0.95rem;color:#7b61ff;margin:22px 0 10px;letter-spacing:1px;font-family:"SF Mono",Menlo,monospace}
+.section p{margin-bottom:12px;color:#d8d6e8;font-size:0.95rem}
+.section ul,.section ol{margin:8px 0 14px 20px}
+.section li{margin-bottom:6px;color:#d8d6e8;font-size:0.94rem}
+pre{background:#0a0e1a;border:1px solid rgba(0,212,255,0.18);border-radius:8px;padding:16px 18px;overflow-x:auto;margin:14px 0;font-size:0.82rem;line-height:1.6}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;color:#7be9d4}
+pre code{color:#d8e8e8}
+.tag-claude{color:#ff6ec4}.tag-gpt{color:#7be9d4}.tag-key{color:#ffd166}.tag-com{color:#6a6e88}
+.fail{background:rgba(255,87,87,0.08);border-left:3px solid #ff5757;padding:12px 16px;border-radius:6px;margin:14px 0;font-size:0.9rem}
+.fail strong{color:#ff8a8a}
+.res{font-size:0.86rem;color:#a0a4b8;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06)}
+.res a{color:#00d4ff;text-decoration:none;border-bottom:1px dotted rgba(0,212,255,0.4)}
+.glossary{background:rgba(0,212,255,0.05);border-radius:10px;padding:22px 24px;margin:36px 0;border:1px solid rgba(0,212,255,0.15)}
+.glossary h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.glossary dl{font-size:0.9rem}
+.glossary dt{color:#ffd166;font-family:"SF Mono",Menlo,monospace;margin-top:10px;font-size:0.85rem}
+.glossary dd{color:#d8d6e8;margin-left:0;margin-top:2px}
+.refs{margin-top:30px}
+.refs h3{color:#7b61ff;font-size:0.9rem;letter-spacing:2px;margin-bottom:12px;font-family:"SF Mono",Menlo,monospace}
+.refs ul{list-style:none;margin-left:0}
+.refs li{margin-bottom:8px;font-size:0.88rem}
+.refs a{color:#00d4ff;text-decoration:none;border-bottom:1px dotted rgba(0,212,255,0.3)}
+.diagram{background:#0a0e1a;border:1px solid rgba(123,97,255,0.25);border-radius:10px;padding:24px;margin:20px 0;font-family:"SF Mono",Menlo,monospace;font-size:0.78rem;line-height:1.7;color:#a0a4b8;overflow-x:auto;white-space:pre}
+.combo{background:linear-gradient(135deg,rgba(0,212,255,0.06),rgba(123,97,255,0.06));border:1px solid rgba(0,212,255,0.2);border-radius:12px;padding:26px 26px;margin:36px 0}
+.combo h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.combo p{margin-bottom:8px;color:#d8d6e8;font-size:0.92rem}
+.thinking{margin:36px 0}
+.thinking h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.thinking details{background:rgba(10,14,26,0.4);border:1px solid rgba(0,212,255,0.18);border-radius:8px;padding:12px 16px;margin:10px 0;transition:all 0.2s}
+.thinking details[open]{background:rgba(0,212,255,0.06);border-color:rgba(0,212,255,0.4)}
+.thinking summary{cursor:pointer;color:#7be9d4;font-weight:600;font-size:0.93rem;list-style:none;outline:none;line-height:1.55}
+.thinking summary::-webkit-details-marker{display:none}
+.thinking summary::before{content:"▸ ";color:#00d4ff;font-family:monospace;display:inline-block;width:1.2em}
+.thinking details[open] summary::before{content:"▾ "}
+.thinking summary:hover{color:#fff}
+.thinking details > div{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(0,212,255,0.2);color:#d8d6e8;font-size:0.9rem;line-height:1.75}
+.thinking details > div code{color:#7be9d4;background:rgba(0,0,0,0.3);padding:1px 5px;border-radius:3px;font-size:0.85rem}
+footer{text-align:center;padding:50px 0 12px;font-size:0.82rem;color:#6a6e88}
+@media(max-width:600px){header h1{font-size:1.5rem}.section{padding:20px 18px}.section h2{font-size:1.15rem}.diagram{font-size:0.62rem}}
+.crossx{background:rgba(255,110,196,0.05);border:1px solid rgba(255,110,196,0.25);border-radius:12px;padding:22px 24px;margin:36px 0}
+.crossx h3{color:#ff6ec4;font-size:0.95rem;letter-spacing:2px;margin-bottom:10px;font-family:"SF Mono",Menlo,monospace}
+.crossx ul{list-style:none;margin:0;padding:0}
+.crossx li{margin:12px 0;color:#d8d6e8;font-size:0.92rem;line-height:1.75}
+.crossx b{color:#ffb3e0}
+.tk{margin:36px 0}
+.tk h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.takeaways{counter-reset:tk;list-style:none;margin:0;padding:0;border:1px solid rgba(0,212,255,0.25);border-radius:12px;background:rgba(0,212,255,0.04)}
+.takeaways li{counter-increment:tk;position:relative;margin:0;padding:11px 18px 11px 52px;border-top:1px solid rgba(0,212,255,0.12);font-size:0.93rem;line-height:1.75;color:#d8d6e8}
+.takeaways li:first-child{border-top:none}
+.takeaways li::before{content:counter(tk,decimal-leading-zero);position:absolute;left:18px;top:12px;font-family:"SF Mono",Menlo,monospace;font-size:0.78rem;color:#00d4ff}
+.section table{width:100%;border-collapse:collapse;margin:14px 0;font-size:0.88rem}.section th,.section td{border:1px solid rgba(255,255,255,0.1);padding:8px 10px;text-align:left;vertical-align:top;color:#d8d6e8}.section th{color:#ffd166;font-family:"SF Mono",Menlo,monospace;font-size:0.8rem;background:rgba(0,212,255,0.05)}.combo ol{margin:0 0 0 20px}.combo li{margin-bottom:9px;color:#d8d6e8;font-size:0.93rem}.combo li b{color:#ffd166}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<span class="week-tag">SKILL 37 / FRONTEND · DEEP DIVE</span>
+<h1>Figma MCP and the Design-to-Code Pipeline</h1>
+<h2>Read the live design → generate components → audit accessibility: who owns each stage, and where it breaks</h2>
+<div class="date">2026-12-17 · BigCat</div>
+<p class="pitch">Last issue said design-file access tools cure "doesn't match the mockup." This one takes the whole chain apart: <strong>Figma's official MCP server reads, Figma's own skills govern how it reads, Code Connect handles reuse, and Vercel's audit skill plus Playwright handle verification.</strong> Every stage names a concrete tool.</p>
+</header>
+<div class="xref">
+<a href="frontend-ui-skills-roundup-skill36.en.html">Previous → Skill 36 Frontend &amp; UI roundup</a> · <a href="playwright-mcp-skill11.en.html">Skill 11 Browser automation MCP</a> · <a href="plan-validate-execute-skill24.en.html">Skill 24 Plan-validate-execute</a>
+</div>
+<div class="intro">
+<h3>// WHY THIS MATTERS</h3>
+<p>Hand a model a screenshot and it has to guess the spacing, the colors, and which box is a button. Figma MCP replaces guessing with reading: the frame's hierarchy, auto layout, variables and component instances all arrive as structured data. But "can read it" is not "writes it correctly." Figma's own skill carries a long list of don'ts, and nearly every one is a real way the output drifts from the design. This issue walks through those don'ts.</p>
+</div>
+<!-- ============ 1 ============ -->
+<div class="section">
+<span class="num">// 01</span>
+<h2>What it removes · how to install · a first prompt that works</h2>
+<div class="claim">Claim: it removes the "measure pixels off a screenshot" step. Install the skills along with the server; the server alone is only half the setup.</div>
+<pre><code><span class="tag-com"># Recommended: plugin = remote server + Figma's official skills</span>
+claude plugin install figma@claude-plugins-official
+
+<span class="tag-com"># Server only (no skills)</span>
+claude mcp add --transport http figma https://mcp.figma.com/mcp
+
+<span class="tag-com"># Audit and verification stages</span>
+npx skills add vercel-labs/agent-skills
+claude mcp add playwright npx @playwright/mcp@latest</code></pre>
+<p><strong>First prompt</strong>: in Figma, right-click a frame → "Copy link to selection", then tell the agent:</p>
+<pre><code>Implement this frame: &lt;paste link&gt;
+Use the project's existing components and tokens; don't hardcode colors.
+When done, review src/components/PricingCard.tsx with web-design-guidelines.</code></pre>
+<p>The remote server needs a link to a frame or layer in your prompt; the desktop server reads your current selection in the Figma desktop app (per Figma's developer docs, read 2026-12-17).</p>
+<h3>The tools on this chain</h3>
+<ul>
+<li><strong><a href="https://developers.figma.com/docs/figma-mcp-server/" target="_blank">Figma MCP (remote)</a></strong>: reads via <code>get_design_context</code>, <code>get_metadata</code>, <code>get_screenshot</code>, <code>get_variable_defs</code>. <strong>Skip</strong> if your team has no Figma designs yet, or the designs are only low-fidelity wireframes.</li>
+<li><strong><a href="https://github.com/figma/mcp-server-guide/tree/main/skills" target="_blank">figma-design-to-code</a></strong> (Figma's official skill, ships with the plugin): turns "what to read first and when not to start coding" into a hard procedure. <strong>Skip</strong>: there's almost no reason to; it's the manual for the server above.</li>
+<li><strong><a href="https://github.com/figma/code-connect" target="_blank">Code Connect</a></strong> (MIT; the CLI is the npm package <code>@figma/code-connect</code>) plus the <code>figma-code-connect</code> skill from the same repo: maps Figma components to the components in your code so generation reuses them. <strong>Skip</strong> without a Dev or Full seat, or before your codebase has a real component library.</li>
+<li><strong><code>create_design_system_rules</code></strong> (a prompt built into Figma MCP): scans the project and writes a rules file telling the agent where your tokens and components live. <strong>Skip</strong> for throwaway prototypes.</li>
+<li><strong><a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank">frontend-design</a></strong> (Anthropic): on this chain it only covers <strong>what the design didn't draw</strong>: empty states, error pages, loading states. <strong>Turn it off</strong> when the design covers every state.</li>
+<li><strong><a href="https://github.com/vercel-labs/agent-skills" target="_blank">web-design-guidelines</a></strong> (Vercel): after generation, lists accessibility and UX issues as <code>file:line</code>. <strong>Skip</strong> for static demo mockups.</li>
+<li><strong><a href="https://github.com/microsoft/playwright-mcp" target="_blank">microsoft/playwright-mcp</a></strong>: screenshots at several breakpoints to compare against the design image from <code>get_screenshot</code>. <strong>Skip</strong> if the repo already has visual regression tests.</li>
+<li><strong><a href="https://github.com/GLips/Figma-Context-MCP" target="_blank">Framelink MCP for Figma</a></strong> (<code>figma-developer-mcp</code>, MIT; about 16.5k stars per the repo page, 2026-12): an alternative way to read. <strong>Skip</strong> if you already have a Dev or Full seat.</li>
+</ul>
+</div>
+<!-- ============ 2 ============ -->
+<div class="section">
+<span class="num">// 02</span>
+<h2>Mechanism: why it beats a screenshot</h2>
+<div class="claim">Claim: it wins in three places: structure instead of pixels, variable names instead of hex values, component mappings instead of redraws. figma-design-to-code exists to stop the agent from skipping any of them.</div>
+<div class="diagram">get_design_context ──→ structure + default React/Tailwind code (Vue / HTML+CSS on request)
+      │ too large, or flagged sparse
+      ▼
+get_metadata ──→ lightweight XML node tree → re-fetch only the children you need
+get_screenshot ─→ visual target (a reference, never an asset)
+get_variable_defs → variable and style names (color/primary, not #5B4CFF)
+get_code_connect_map → this instance = the &lt;Button&gt; in your repo
+      ▼
+translate into the project's components, tokens, layout → compare with Figma → done</div>
+<p>The sample rules in Figma's <a href="https://github.com/figma/mcp-server-guide" target="_blank">mcp-server-guide</a> follow exactly this order: design context first; if too large, metadata first and then fetch in chunks; then the screenshot; only then download assets and implement; finally validate against Figma.</p>
+<p><strong>Rules in figma-design-to-code worth memorizing</strong>: never implement from a sparse response; match the visible child nodes to the screenshot and fetch them in one parallel batch. The screenshot is a target, not an asset. Never redraw a component that Code Connect maps. Leave no temporary Figma asset URLs in code. Don't override an SVG root's width and height. <strong>Don't fix out-of-scope mismatches.</strong></p>
+<p>Code Connect is the key to the third place. Figma's own words: without it, the model is guessing. Unmapped, a button instance becomes a fresh <code>&lt;button className="…"&gt;</code>; mapped, it becomes your <code>&lt;Button variant="primary"&gt;</code>.</p>
+</div>
+<!-- ============ 3 ============ -->
+<div class="section">
+<span class="num">// 03</span>
+<h2>Real usage and boundaries</h2>
+<div class="claim">Claim: the structural quality of the design file caps how faithful the output can be. Figma's five file conventions are the precondition for this chain.</div>
+<ul>
+<li><strong>Auto layout expresses responsive intent</strong>: resize the frame in Figma before generating to confirm it stretches correctly. A frame built from absolute positioning reads back as absolute positioning; the skill tries to translate it into native layout, but intent that was never drawn can't be translated.</li>
+<li><strong>Components</strong>: buttons, cards and inputs must be components for Code Connect to have something to map.</li>
+<li><strong>Variables</strong>: use variables for spacing, color, radius and type, so <code>get_variable_defs</code> returns names instead of raw values.</li>
+<li><strong>Semantic layer names</strong>: <code>CardContainer</code>, not <code>Group 5</code>.</li>
+<li><strong>Annotations and dev resources</strong>: write down interaction, alignment and responsiveness that the visuals can't show.</li>
+</ul>
+<p><strong>Slice by component, not by page</strong>: Figma's docs say large selections slow the tools down or return incomplete output. Splitting a page into four or five components is steadier than pasting one full-page link.</p>
+<p><strong>Budget the quota</strong>: per Figma's "Rate limits &amp; access" page (undated, read 2026-12-17), View and Collab seats get 20 calls a month; Dev seats 200 a day (600 on Enterprise); Full seats 5,000 to 10,000 a day depending on plan. Tools that write to Figma (such as <code>add_code_connect_map</code> and <code>generate_figma_design</code>) don't count. A component often takes 3 to 5 read calls, so a Dev seat covers roughly forty to fifty components a day.</p>
+<p><strong>It runs in reverse too</strong>: <code>generate_figma_design</code> sends live web UI back into Figma as design layers, which suits code-first teams that backfill designs.</p>
+<div class="fail"><strong>Boundary: motion and complex interaction.</strong> Figma offers <code>get_motion_context</code> for keyframe animation, but drag-to-reorder, optimistic updates and focus management were never in the design file. You still write those by hand.</div>
+</div>
+<!-- ============ 4 ============ -->
+<div class="section">
+<span class="num">// 04</span>
+<h2>Costs and alternatives</h2>
+<div class="claim">Claim: the fixed cost of this chain lives in the design file and the component library, not in the MCP server. When those two aren't ready, writing code directly is faster.</div>
+<h3>① Token drift</h3>
+<p>The Figma variable is <code>color/brand/500</code>, the code token is <code>--primary</code>, and both evolve separately. Without a mapping the agent either hardcodes the hex value or picks the token that looks closest, and the second is worse because it looks right. Commit the rules file from <code>create_design_system_rules</code> to the repo, and update it whenever tokens are renamed.</p>
+<h3>② Upfront investment</h3>
+<p>Code Connect needs a mapping per component, and a Professional plan gets only one active library and one active framework (per Figma's Code Connect help page, read 2026-12-17). With fewer than twenty or thirty components, it doesn't pay off.</p>
+<h3>③ When writing code directly is faster</h3>
+<ul>
+<li>The design is a low-fidelity wireframe, or most layers are absolutely positioned <code>Group 12</code>s: cleaning up the file is worth more than wiring up MCP.</li>
+<li>The change is "make this button 4px bigger": one sentence is cheaper than a link plus a context fetch.</li>
+<li>The page is mostly data-dense tables and forms styled entirely by an existing component library: the design adds almost no new information.</li>
+</ul>
+<h3>④ Alternatives</h3>
+<p>Not enough seats → <strong>Framelink</strong>, which uses a personal token and trims the API response, but is read-only with no Code Connect. No design at all → <strong>frontend-design</strong> to plan before coding, plus <strong>shadcn MCP</strong> for ready-made components. Verification only → skip the access stage and keep <strong>web-design-guidelines</strong> + <strong>webapp-testing</strong>.</p>
+<div class="res">Sources: <a href="https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/" target="_blank">Figma · Tools and prompts</a> · <a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/" target="_blank">Rate limits &amp; access</a> · <a href="https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect" target="_blank">Code Connect help page</a> (all read 2026-12-17; pages are undated)</div>
+</div>
+<div class="crossx">
+<h3>// Crossovers</h3>
+<ul>
+<li><b>Molecular biology · transcription and translation</b>: DNA is transcribed into mRNA, then ribosomes translate it into protein using the codon table. Design-to-code is also two steps: MCP "transcribes" the frame into structured context, then the agent translates it into components using Code Connect as its codon table. Alike in that both rely on a lookup table; unlike in that the cell's table has held for billions of years, while your mapping drifts every time the component library changes.</li>
+<li><b>Cognitive science · dual coding theory</b>: Paivio proposed in 1971 that information stored as both verbal and imagery representations is remembered better. figma-design-to-code requires both the structured data and the screenshot, so the model can cross-check two representations.</li>
+<li><b>Philosophy of language · Quine's indeterminacy of translation</b>: in <i>Word and Object</i> (1960), Quine argued the same behavioral evidence fits several mutually incompatible translation manuals. One frame likewise fits several valid DOM structures; without Code Connect, the agent just picks one.</li>
+<li><b>Buddhism · dependent nature (paratantra)</b>: Yogacara holds that phenomena arise from conditions and lack independent essence. A button's meaning isn't in its pixels but in its relations to the component library, tokens and interactions, which is why pixel-only screenshot methods are bound to drift.</li>
+</ul>
+</div>
+<div class="tk">
+<h3>// Ten takeaways</h3>
+<ol class="takeaways">
+<li>Figma MCP replaces guessing spacing from screenshots with reading the frame's hierarchy, auto layout, variables and component instances.</li>
+<li>In Claude Code, install the figma@claude-plugins-official plugin, which brings both the remote server and Figma's official skills.</li>
+<li>Figma's recommended order is get_design_context, get_metadata to chunk if too large, then the screenshot, and only then assets and code.</li>
+<li>The figma-design-to-code skill forbids implementing from sparse responses or from the screenshot, which is only a visual target.</li>
+<li>Code Connect maps Figma components to code components; without a mapping the model redraws a new component.</li>
+<li>Auto layout, components, variables and semantic layer names in the design file cap how faithful design-to-code output can be.</li>
+<li>Large selections make Figma MCP slow or incomplete, so slicing by component is steadier than implementing a whole page.</li>
+<li>Figma MCP gives View and Collab seats 20 calls a month and Dev seats 200 a day; write tools don't count.</li>
+<li>Drift between Figma variable names and code tokens is the least visible source of error in a design-to-code pipeline.</li>
+<li>When the design is a low-fidelity wireframe or the change is a few pixels, writing code directly beats wiring up Figma MCP.</li>
+</ol>
+</div>
+<div class="combo">
+<h3>// One-page buying card</h3>
+<p><strong>Install these three first</strong>: ① <code>figma@claude-plugins-official</code> (remote Figma MCP plus official skills such as <code>figma-design-to-code</code>). ② <code>@figma/code-connect</code>, starting with mappings for your five most-used components. ③ <code>web-design-guidelines</code> from <code>vercel-labs/agent-skills</code>, run on every generated component.</p>
+<p><strong>Add as needed</strong>: multi-breakpoint screenshot comparison → <code>microsoft/playwright-mcp</code>; design lacks empty and error states → <code>frontend-design</code>; View seat only → Framelink instead of item ①.</p>
+<p><strong>Don't</strong>: paste a full-page link and implement it in one go · keep frontend-design on when the design covers everything · leave the rules file out of version control.</p>
+</div>
+<div class="glossary">
+<h3>// Glossary</h3>
+<dl>
+<dt>auto layout</dt><dd>Figma's layout system, roughly CSS flex: how elements stretch with their container.</dd>
+<dt>sparse response</dt><dd>A Figma MCP response flagged as only a node skeleton, without enough detail to code from.</dd>
+<dt>Code Connect</dt><dd>Figma's component mapping that binds design components to code components, via a CLI or an in-app UI.</dd>
+<dt>design token</dt><dd>Named variables for color, spacing, type size and so on, shared by design and code.</dd>
+<dt>dev resources</dt><dd>Developer links attached to Figma layers, such as component docs or the code repository.</dd>
+<dt>seat</dt><dd>Figma's account permission tier (View / Collab / Dev / Full), which sets the MCP call quota.</dd>
+</dl>
+</div>
+<div class="thinking">
+<h3>// Three things that don't sit right</h3>
+<details><summary>get_design_context already returns React + Tailwind. Why "translate into the project's own conventions"?</summary><div>Because that code is Figma's generic description of the frame. It doesn't know your component library, your token names, or whether you use Tailwind. Figma's own rules treat it as a reference, not a final draft. Pasting it straight into the repo builds a parallel component set.</div></details>
+<details><summary>Won't "don't fix out-of-scope issues" let the codebase rot?</summary><div>It leaves problems in place but doesn't create new ones. When an agent tidies styles outside its scope, the usual result is breaking another page that nobody checks. Logging out-of-scope issues as separate tasks keeps each change reviewable.</div></details>
+<details><summary>If the final check is still human eyes, what did automation save?</summary><div>Volume. Spacing, colors, asset placement and accessibility, everything checkable mechanically, gets caught in earlier stages, so the human only judges whether the whole thing is right. The reviewer stops hunting for errors and just makes the call.</div></details>
+</div>
+<div class="refs">
+<h3>// Further reading</h3>
+<ul>
+<li><a href="https://developers.figma.com/docs/figma-mcp-server/" target="_blank">Figma MCP server docs</a> and <a href="https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/" target="_blank">Tools and prompts</a> (official, read 2026-12-17)</li>
+<li><a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/" target="_blank">Figma · Rate limits &amp; access</a> (official, read 2026-12-17)</li>
+<li><a href="https://github.com/figma/mcp-server-guide" target="_blank">figma/mcp-server-guide</a>: plugin, sample rules and the <a href="https://github.com/figma/mcp-server-guide/tree/main/skills" target="_blank">skills directory</a></li>
+<li><a href="https://github.com/figma/code-connect" target="_blank">figma/code-connect</a> and the <a href="https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect" target="_blank">Code Connect help page</a></li>
+<li><a href="https://github.com/GLips/Figma-Context-MCP" target="_blank">GLips/Figma-Context-MCP</a> (Framelink, about 16.5k stars per the repo page, 2026-12)</li>
+<li><a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank">anthropics/skills · frontend-design</a></li>
+<li><a href="https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md" target="_blank">vercel-labs/agent-skills · web-design-guidelines</a></li>
+<li><a href="https://github.com/microsoft/playwright-mcp" target="_blank">microsoft/playwright-mcp</a> · <a href="https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md" target="_blank">anthropics/skills · webapp-testing</a> · <a href="https://ui.shadcn.com/docs/mcp" target="_blank">shadcn/ui · MCP</a></li>
+</ul>
+</div>
+<footer>BigCat · Super Individual · Skill 37 · 2026-12-17</footer>
+</div>
+<script src="https://hub.cissychen.com/comments.js" defer></script>
+<script src="https://hub.cissychen.com/search.js" defer></script>
+<script src="https://hub.cissychen.com/index-button.js" defer></script>
+<script src="https://hub.cissychen.com/i18n-tts.js" defer></script>
+</body></html>

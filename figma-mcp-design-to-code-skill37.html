@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Skill 37 · Figma MCP 与 Design-to-Code 流水线 — Super Individual</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"SF Pro Display","Noto Sans SC",sans-serif;background:linear-gradient(135deg,#1a0b2e 0%,#16213e 50%,#0a0e1a 100%);color:#e8e6f5;line-height:1.75;min-height:100vh}
+.container{max-width:780px;margin:0 auto;padding:24px 20px 80px}
+header{text-align:center;padding:60px 0 28px}
+.week-tag{display:inline-block;font-size:0.78rem;color:#00d4ff;font-family:"SF Mono",Menlo,monospace;letter-spacing:2px;border:1px solid rgba(0,212,255,0.4);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+header h1{font-size:1.95rem;font-weight:800;background:linear-gradient(135deg,#ff6ec4 0%,#7b61ff 50%,#00d4ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;line-height:1.3}
+header h2{font-size:1rem;color:#a0a4b8;margin-top:8px;font-weight:400;letter-spacing:1px}
+header .date{font-size:0.82rem;color:#6a6e88;margin-top:14px;font-family:"SF Mono",Menlo,monospace}
+header .pitch{margin-top:20px;font-size:0.95rem;color:#ff6ec4;font-style:italic}
+.xref{display:block;text-align:center;margin:0 0 8px;font-size:0.85rem}
+.xref a{color:#00d4ff;text-decoration:none;border-bottom:1px dotted rgba(0,212,255,0.4)}
+.intro{background:rgba(123,97,255,0.08);border-left:3px solid #7b61ff;padding:20px 22px;border-radius:8px;margin:36px 0;font-size:0.96rem}
+.intro h3{font-size:0.85rem;color:#7b61ff;letter-spacing:2px;margin-bottom:10px;font-family:"SF Mono",Menlo,monospace}
+.section{margin:48px 0;background:rgba(255,255,255,0.03);padding:28px 26px;border-radius:12px;border:1px solid rgba(255,255,255,0.06)}
+.section .num{display:inline-block;font-size:0.78rem;color:#00d4ff;font-family:"SF Mono",Menlo,monospace;letter-spacing:2px;margin-bottom:8px}
+.section h2{font-size:1.35rem;color:#fff;margin-bottom:6px;font-weight:700;line-height:1.35}
+.section .claim{font-size:0.95rem;color:#ff6ec4;font-style:italic;margin-bottom:20px;border-bottom:1px dashed rgba(255,110,196,0.2);padding-bottom:14px}
+.section h3{font-size:0.95rem;color:#7b61ff;margin:22px 0 10px;letter-spacing:1px;font-family:"SF Mono",Menlo,monospace}
+.section p{margin-bottom:12px;color:#d8d6e8;font-size:0.95rem}
+.section ul,.section ol{margin:8px 0 14px 20px}
+.section li{margin-bottom:6px;color:#d8d6e8;font-size:0.94rem}
+pre{background:#0a0e1a;border:1px solid rgba(0,212,255,0.18);border-radius:8px;padding:16px 18px;overflow-x:auto;margin:14px 0;font-size:0.82rem;line-height:1.6}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;color:#7be9d4}
+pre code{color:#d8e8e8}
+.tag-claude{color:#ff6ec4}.tag-gpt{color:#7be9d4}.tag-key{color:#ffd166}.tag-com{color:#6a6e88}
+.fail{background:rgba(255,87,87,0.08);border-left:3px solid #ff5757;padding:12px 16px;border-radius:6px;margin:14px 0;font-size:0.9rem}
+.fail strong{color:#ff8a8a}
+.res{font-size:0.86rem;color:#a0a4b8;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06)}
+.res a{color:#00d4ff;text-decoration:none;border-bottom:1px dotted rgba(0,212,255,0.4)}
+.glossary{background:rgba(0,212,255,0.05);border-radius:10px;padding:22px 24px;margin:36px 0;border:1px solid rgba(0,212,255,0.15)}
+.glossary h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.glossary dl{font-size:0.9rem}
+.glossary dt{color:#ffd166;font-family:"SF Mono",Menlo,monospace;margin-top:10px;font-size:0.85rem}
+.glossary dd{color:#d8d6e8;margin-left:0;margin-top:2px}
+.refs{margin-top:30px}
+.refs h3{color:#7b61ff;font-size:0.9rem;letter-spacing:2px;margin-bottom:12px;font-family:"SF Mono",Menlo,monospace}
+.refs ul{list-style:none;margin-left:0}
+.refs li{margin-bottom:8px;font-size:0.88rem}
+.refs a{color:#00d4ff;text-decoration:none;border-bottom:1px dotted rgba(0,212,255,0.3)}
+.diagram{background:#0a0e1a;border:1px solid rgba(123,97,255,0.25);border-radius:10px;padding:24px;margin:20px 0;font-family:"SF Mono",Menlo,monospace;font-size:0.78rem;line-height:1.7;color:#a0a4b8;overflow-x:auto;white-space:pre}
+.combo{background:linear-gradient(135deg,rgba(0,212,255,0.06),rgba(123,97,255,0.06));border:1px solid rgba(0,212,255,0.2);border-radius:12px;padding:26px 26px;margin:36px 0}
+.combo h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.combo p{margin-bottom:8px;color:#d8d6e8;font-size:0.92rem}
+.thinking{margin:36px 0}
+.thinking h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.thinking details{background:rgba(10,14,26,0.4);border:1px solid rgba(0,212,255,0.18);border-radius:8px;padding:12px 16px;margin:10px 0;transition:all 0.2s}
+.thinking details[open]{background:rgba(0,212,255,0.06);border-color:rgba(0,212,255,0.4)}
+.thinking summary{cursor:pointer;color:#7be9d4;font-weight:600;font-size:0.93rem;list-style:none;outline:none;line-height:1.55}
+.thinking summary::-webkit-details-marker{display:none}
+.thinking summary::before{content:"▸ ";color:#00d4ff;font-family:monospace;display:inline-block;width:1.2em}
+.thinking details[open] summary::before{content:"▾ "}
+.thinking summary:hover{color:#fff}
+.thinking details > div{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(0,212,255,0.2);color:#d8d6e8;font-size:0.9rem;line-height:1.75}
+.thinking details > div code{color:#7be9d4;background:rgba(0,0,0,0.3);padding:1px 5px;border-radius:3px;font-size:0.85rem}
+footer{text-align:center;padding:50px 0 12px;font-size:0.82rem;color:#6a6e88}
+@media(max-width:600px){header h1{font-size:1.5rem}.section{padding:20px 18px}.section h2{font-size:1.15rem}.diagram{font-size:0.62rem}}
+.crossx{background:rgba(255,110,196,0.05);border:1px solid rgba(255,110,196,0.25);border-radius:12px;padding:22px 24px;margin:36px 0}
+.crossx h3{color:#ff6ec4;font-size:0.95rem;letter-spacing:2px;margin-bottom:10px;font-family:"SF Mono",Menlo,monospace}
+.crossx ul{list-style:none;margin:0;padding:0}
+.crossx li{margin:12px 0;color:#d8d6e8;font-size:0.92rem;line-height:1.75}
+.crossx b{color:#ffb3e0}
+.tk{margin:36px 0}
+.tk h3{color:#00d4ff;font-size:0.95rem;letter-spacing:2px;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.takeaways{counter-reset:tk;list-style:none;margin:0;padding:0;border:1px solid rgba(0,212,255,0.25);border-radius:12px;background:rgba(0,212,255,0.04)}
+.takeaways li{counter-increment:tk;position:relative;margin:0;padding:11px 18px 11px 52px;border-top:1px solid rgba(0,212,255,0.12);font-size:0.93rem;line-height:1.75;color:#d8d6e8}
+.takeaways li:first-child{border-top:none}
+.takeaways li::before{content:counter(tk,decimal-leading-zero);position:absolute;left:18px;top:12px;font-family:"SF Mono",Menlo,monospace;font-size:0.78rem;color:#00d4ff}
+.section table{width:100%;border-collapse:collapse;margin:14px 0;font-size:0.88rem}.section th,.section td{border:1px solid rgba(255,255,255,0.1);padding:8px 10px;text-align:left;vertical-align:top;color:#d8d6e8}.section th{color:#ffd166;font-family:"SF Mono",Menlo,monospace;font-size:0.8rem;background:rgba(0,212,255,0.05)}.combo ol{margin:0 0 0 20px}.combo li{margin-bottom:9px;color:#d8d6e8;font-size:0.93rem}.combo li b{color:#ffd166}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<span class="week-tag">SKILL 37 / FRONTEND · DEEP DIVE</span>
+<h1>Figma MCP 与 Design-to-Code 流水线</h1>
+<h2>读实时设计稿 → 生成组件 → 可访问性审计——每一段由谁负责，在哪一段会断</h2>
+<div class="date">2026-12-17 · BigCat</div>
+<p class="pitch">上期说接入型工具治的是「跟设计稿不像」。这期把整条链拆开：<strong>Figma 官方 MCP 管读，Figma 自家 skill 管怎么读，Code Connect 管复用，Vercel 的审计 skill 和 Playwright 管验收。</strong>每一段都点名到具体条目。</p>
+</header>
+<div class="xref">
+<a href="frontend-ui-skills-roundup-skill36.html">上一期 → Skill 36 前端设计与 UI 类榜单</a> · <a href="playwright-mcp-skill11.html">Skill 11 浏览器自动化 MCP</a> · <a href="plan-validate-execute-skill24.html">Skill 24 plan-validate-execute</a>
+</div>
+<div class="intro">
+<h3>// WHY THIS MATTERS</h3>
+<p>截图喂给模型，它只能猜间距、猜颜色、猜哪块是按钮。Figma MCP 把猜换成读：frame 的层级、auto layout（自动布局）、变量、组件实例，都以结构化数据交出来。但「读得到」不等于「写得对」——Figma 自己在 skill 里写了一长串「不要做」，几乎每一条都是一种真实的还原失真。这期就照着这些「不要」走一遍。</p>
+</div>
+<!-- ============ 1 ============ -->
+<div class="section">
+<span class="num">// 01</span>
+<h2>它替你干掉什么 · 装法 · 第一条能跑的用法</h2>
+<div class="claim">论断：替你干掉的是「对着截图量像素」这一步；装的时候要连 skill 一起装，只接 server 少了一半。</div>
+<pre><code><span class="tag-com"># 推荐：插件 = 远程 server + Figma 官方 skills</span>
+claude plugin install figma@claude-plugins-official
+
+<span class="tag-com"># 只接 server（不带 skills）</span>
+claude mcp add --transport http figma https://mcp.figma.com/mcp
+
+<span class="tag-com"># 审计与验收两段</span>
+npx skills add vercel-labs/agent-skills
+claude mcp add playwright npx @playwright/mcp@latest</code></pre>
+<p><strong>第一条用法</strong>：在 Figma 里右键 frame →「Copy link to selection」，然后对 agent 说：</p>
+<pre><code>实现这个 frame：&lt;粘贴链接&gt;
+用项目里已有的组件和 token，不要硬编码颜色；
+做完用 web-design-guidelines 审 src/components/PricingCard.tsx</code></pre>
+<p>远程 server 需要你在 prompt 里给 frame 或图层的链接；桌面 server 则直接读你在 Figma 桌面版里的当前选区（据 Figma 开发者文档，2026-12-17 读取）。</p>
+<h3>这条链上的条目</h3>
+<ul>
+<li><strong><a href="https://developers.figma.com/docs/figma-mcp-server/" target="_blank">Figma MCP（远程）</a></strong>— 读：<code>get_design_context</code>、<code>get_metadata</code>、<code>get_screenshot</code>、<code>get_variable_defs</code>。<strong>别装</strong>：团队还没有 Figma 设计稿，或者设计稿本身只是低保真线框。</li>
+<li><strong><a href="https://github.com/figma/mcp-server-guide/tree/main/skills" target="_blank">figma-design-to-code</a></strong>（Figma 官方 skill，随插件装）— 把「先读什么、什么时候不许动手」写成硬流程。<strong>别装</strong>：基本没有理由不装，它就是给上面那个 server 用的说明书。</li>
+<li><strong><a href="https://github.com/figma/code-connect" target="_blank">Code Connect</a></strong>（MIT；CLI 是 npm 包 <code>@figma/code-connect</code>）+ 同仓 skill <code>figma-code-connect</code>— 把 Figma 组件映射到你代码里的组件，生成时直接复用。<strong>别装</strong>：没有 Dev / Full 座席，或代码里还没有成型的组件库。</li>
+<li><strong><code>create_design_system_rules</code></strong>（Figma MCP 自带的 prompt）— 扫一遍项目，生成一份规则文件，告诉 agent 你的 token 与组件放在哪。<strong>别用</strong>：一次性原型。</li>
+<li><strong><a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank">frontend-design</a></strong>（Anthropic）— 在这条链里只管<strong>设计稿没画到的地方</strong>：空状态、报错页、加载态。<strong>别开</strong>：设计稿已覆盖全部状态时。</li>
+<li><strong><a href="https://github.com/vercel-labs/agent-skills" target="_blank">web-design-guidelines</a></strong>（Vercel）— 生成后按 <code>file:line</code> 列出可访问性与 UX 问题。<strong>别装</strong>：只出静态演示稿。</li>
+<li><strong><a href="https://github.com/microsoft/playwright-mcp" target="_blank">microsoft/playwright-mcp</a></strong>— 在多个断点截图，和 <code>get_screenshot</code> 的设计图对照。<strong>别装</strong>：仓库里已有视觉回归测试。</li>
+<li><strong><a href="https://github.com/GLips/Figma-Context-MCP" target="_blank">Framelink MCP for Figma</a></strong>（<code>figma-developer-mcp</code>，MIT；据仓库页 2026-12 约 16.5k 星）— 官方 server 的替代读法。<strong>别装</strong>：已有 Dev / Full 座席。</li>
+</ul>
+</div>
+<!-- ============ 2 ============ -->
+<div class="section">
+<span class="num">// 02</span>
+<h2>机制：它凭什么比截图准</h2>
+<div class="claim">论断：准在三处——读结构而非像素、读变量名而非色值、读组件映射而非重画；而 figma-design-to-code 的作用是不让 agent 跳过任何一处。</div>
+<div class="diagram">get_design_context ──→ 结构 + 默认 React/Tailwind 代码（可要求 Vue / HTML+CSS）
+      │ 返回太大或被标为 sparse（稀疏）
+      ▼
+get_metadata ──→ 轻量 XML 节点树 → 只挑要的子节点再取一次
+get_screenshot ─→ 视觉目标（只当参照，不当素材）
+get_variable_defs → 用到的变量与样式名（color/primary 而不是 #5B4CFF）
+get_code_connect_map → 这个实例 = 你仓库里的 &lt;Button&gt;
+      ▼
+翻译成项目自己的组件、token、布局 → 与 Figma 比对 → 才算完成</div>
+<p>Figma 在 <a href="https://github.com/figma/mcp-server-guide" target="_blank">mcp-server-guide</a> 给的示例规则就是这个顺序：先取 design context，太大就先取 metadata 再分块，取截图，之后才下载素材、开始实现，最后对照 Figma 验收。</p>
+<p><strong>figma-design-to-code 的几条硬规矩</strong>值得逐字记：稀疏响应不许据此实现，要按截图把可见子节点并行再取；截图是目标，不是素材；能用 Code Connect 映射的组件，不许用原始标签重画；代码里不许留下 Figma 的临时素材 URL；不改 SVG 根节点的宽高；<strong>不顺手修需求范围外的问题</strong>。</p>
+<p>Code Connect 是第三处的关键。Figma 自己的说法是：没有它，模型就是在猜。没有映射时，一个按钮实例会被生成成一段新的 <code>&lt;button className="…"&gt;</code>；有映射时，它直接成了你的 <code>&lt;Button variant="primary"&gt;</code>。</p>
+</div>
+<!-- ============ 3 ============ -->
+<div class="section">
+<span class="num">// 03</span>
+<h2>真实用法与边界</h2>
+<div class="claim">论断：设计稿的结构质量决定还原上限；Figma 官方列出的五条文件规范，就是这条链的前置条件。</div>
+<ul>
+<li><strong>auto layout 表达响应式意图</strong>：生成前先在 Figma 里拉一拉 frame，确认它会正确伸缩。绝对定位堆出来的 frame，读出来也是绝对定位——skill 会尽量翻译成原生布局，但意图没画进去就翻译不出来。</li>
+<li><strong>组件化</strong>：按钮、卡片、输入框做成组件，才有 Code Connect 可映射。</li>
+<li><strong>变量</strong>：间距、颜色、圆角、字体都用变量，<code>get_variable_defs</code> 才能交出名字而不是裸值。</li>
+<li><strong>语义化图层名</strong>：<code>CardContainer</code> 而不是 <code>Group 5</code>。</li>
+<li><strong>注释与 dev resources</strong>：交互、对齐、响应式这些画面表达不了的，写成注释。</li>
+</ul>
+<p><strong>按组件切，不要整页拿</strong>：Figma 文档明说大选区会让工具变慢或返回不完整。一页拆成四五个组件分别实现，比一次贴整页链接稳。</p>
+<p><strong>配额要算</strong>：据 Figma「Rate limits &amp; access」页（页面未标日期，2026-12-17 读取），View / Collab 座席每月 20 次；Dev 座席每天 200 次（Enterprise 600）；Full 座席每天 5,000–10,000 次，随套餐递增。往 Figma 写的工具（如 <code>add_code_connect_map</code>、<code>generate_figma_design</code>）不计入。一个组件常要 3–5 次读调用，Dev 座席一天约能做四五十个组件。</p>
+<p><strong>反方向也通</strong>：<code>generate_figma_design</code> 能把正在运行的网页 UI 送回 Figma 变成设计图层——适合「代码先行、事后补设计稿」的团队。</p>
+<div class="fail"><strong>边界：动效与复杂交互。</strong>Figma 有 <code>get_motion_context</code> 读关键帧动画，但拖拽排序、乐观更新、焦点管理这类行为逻辑，设计稿里本来就没有，仍然得手写。</div>
+</div>
+<!-- ============ 4 ============ -->
+<div class="section">
+<span class="num">// 04</span>
+<h2>代价与替代品</h2>
+<div class="claim">论断：这条链的固定成本在设计稿和组件库上，不在 MCP 上；这两样没到位时，直接写代码更快。</div>
+<h3>① token 漂移</h3>
+<p>Figma 变量叫 <code>color/brand/500</code>，代码里叫 <code>--primary</code>，两边各自演化。没有映射表时，agent 要么硬编码色值，要么挑一个「最像」的 token——后者更危险，因为看着是对的。<code>create_design_system_rules</code> 生成的规则文件要进版本库，并且随 token 改名一起改。</p>
+<h3>② 前期投入</h3>
+<p>Code Connect 要逐个组件写映射；Professional 套餐只能有一个活跃组件库和一个活跃框架（据 Figma 帮助中心 Code Connect 页，2026-12-17 读取）。组件库不到二三十个组件时，这笔账不划算。</p>
+<h3>③ 什么时候直接写代码更快</h3>
+<ul>
+<li>设计稿是低保真线框，或图层大量是 <code>Group 12</code> 式的绝对定位——先整理文件比先接 MCP 值。</li>
+<li>改动是「这个按钮再大 4px」这一级——一句话描述比贴链接、取上下文便宜。</li>
+<li>页面主要是数据密集的表格与表单，样式全来自已有组件库——设计稿几乎不提供新信息。</li>
+</ul>
+<h3>④ 替代品</h3>
+<p>座席不够 → <strong>Framelink</strong>，走个人令牌、裁剪 API 返回，但只读，也没有 Code Connect。没有设计稿 → <strong>frontend-design</strong> 先出计划再写码，加 <strong>shadcn MCP</strong> 拿现成组件。只想验收 → 跳过接入段，只留 <strong>web-design-guidelines</strong> + <strong>webapp-testing</strong>。</p>
+<div class="res">来源：<a href="https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/" target="_blank">Figma · Tools and prompts</a> · <a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/" target="_blank">Rate limits &amp; access</a> · <a href="https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect" target="_blank">Code Connect 帮助页</a>（均 2026-12-17 读取，页面未标日期）</div>
+</div>
+<div class="crossx">
+<h3>// 越界 · 跨学科的联想</h3>
+<ul>
+<li><b>分子生物学 · 转录与翻译</b>：DNA 先转录成 mRNA，核糖体再按密码子表翻译成蛋白质。设计稿到代码也是两步：MCP 先把 frame「转录」成结构化上下文，agent 再按 Code Connect 这张「密码子表」翻译成组件。像在都有一张查表；不像在于，细胞的密码子表几十亿年不变，你的映射表每次改组件库都会漂。</li>
+<li><b>认知科学 · 双重编码理论</b>：Paivio 1971 年提出，信息同时以语言和图像两套表征存储，回忆更牢。figma-design-to-code 要求结构数据和截图都取，正是让模型拿两套表征互相校对。</li>
+<li><b>语言哲学 · 蒯因的翻译不确定性</b>：蒯因 1960 年在《语词与对象》里论证，同一组行为证据可以对应多套互不相容的翻译手册。同一张 frame 也可以对应多套合法的 DOM 结构——没有 Code Connect，agent 只能挑一套。</li>
+<li><b>佛学 · 依他起性</b>：唯识学说万法依因缘而起，没有独立自性。一个按钮的「意义」不在像素里，而在它和组件库、token、交互的关系里——所以只读像素的截图法注定失真。</li>
+</ul>
+</div>
+<div class="tk">
+<h3>// 十条要点</h3>
+<ol class="takeaways">
+<li>Figma MCP 把「对着截图猜间距」换成直接读 frame 的层级、auto layout、变量和组件实例。</li>
+<li>Claude Code 里推荐装 figma@claude-plugins-official 插件，它同时带来远程 server 和 Figma 官方 skills。</li>
+<li>Figma 推荐的读取顺序是 get_design_context、太大时用 get_metadata 分块、再取截图，最后才下载素材写代码。</li>
+<li>figma-design-to-code skill 禁止根据稀疏响应或截图直接实现，截图只当视觉目标。</li>
+<li>Code Connect 把 Figma 组件映射到代码组件，没有映射时模型只能重画一份新组件。</li>
+<li>设计稿的 auto layout、组件化、变量和语义化图层名决定了 design-to-code 的还原上限。</li>
+<li>大选区会让 Figma MCP 变慢或返回不完整，按组件切分比整页实现更稳。</li>
+<li>Figma MCP 的 View / Collab 座席每月只有 20 次调用，Dev 座席每天 200 次，写入类工具不计入。</li>
+<li>Figma 变量名与代码 token 各自演化造成的漂移，是这条流水线最隐蔽的失真来源。</li>
+<li>设计稿是低保真线框或改动只有几像素时，直接写代码比接 Figma MCP 更快。</li>
+</ol>
+</div>
+<div class="combo">
+<h3>// 一页选购卡</h3>
+<p><strong>先装这三个</strong>：① <code>figma@claude-plugins-official</code>（远程 Figma MCP + <code>figma-design-to-code</code> 等官方 skills）。② <code>@figma/code-connect</code>，先给最常用的五个组件写映射。③ <code>vercel-labs/agent-skills</code> 里的 <code>web-design-guidelines</code>，每个组件生成后过一遍。</p>
+<p><strong>按需再加</strong>：要多断点截图比对 → <code>microsoft/playwright-mcp</code>；设计稿缺空状态与报错页 → <code>frontend-design</code>；只有 View 座席 → Framelink 代替第一项。</p>
+<p><strong>明确别做</strong>：贴整页链接一次实现 · 设计稿全覆盖时还开 frontend-design · 规则文件不进版本库。</p>
+</div>
+<div class="glossary">
+<h3>// 术语表</h3>
+<dl>
+<dt>auto layout</dt><dd>Figma 的自动布局，相当于 CSS 的 flex，表达元素如何随容器伸缩。</dd>
+<dt>sparse response</dt><dd>Figma MCP 标记的稀疏响应：只给了节点骨架，细节不够，不能据此写代码。</dd>
+<dt>Code Connect</dt><dd>Figma 的组件映射机制，把设计组件和代码组件绑定，有 CLI 与界面两种用法。</dd>
+<dt>design token</dt><dd>具名的颜色、间距、字号等变量，设计稿与代码共用同一套名字。</dd>
+<dt>dev resources</dt><dd>挂在 Figma 图层上的开发链接，如对应的组件文档或代码仓库。</dd>
+<dt>座席（seat）</dt><dd>Figma 的账号权限档位：View / Collab / Dev / Full，决定 MCP 调用配额。</dd>
+</dl>
+</div>
+<div class="thinking">
+<h3>// 三个想不通的地方</h3>
+<details><summary>get_design_context 默认就返回 React + Tailwind，为什么还要「翻译成项目自己的写法」？</summary><div>因为那段代码是 Figma 对这张 frame 的通用描述，不知道你的组件库、你的 token 名、你用不用 Tailwind。Figma 自己的规则也把它当参照而不是终稿。直接粘进仓库，等于又造了一套平行的组件。</div></details>
+<details><summary>「不修范围外的问题」不会让代码库越来越烂吗？</summary><div>会留下问题，但不会制造新问题。agent 顺手改范围外的样式，最常见的结果是改坏另一个页面而没人发现。范围外的问题记下来另开任务，比混在一次 design-to-code 里改更可审查。</div></details>
+<details><summary>既然最后一关是人眼，自动化省下了什么？</summary><div>省下的是「量」：间距、颜色、素材位置、可访问性这些能机械检查的项被前面几段挡掉了，人只需要看「整体对不对」。人眼从挑错变成拍板。</div></details>
+</div>
+<div class="refs">
+<h3>// 延伸阅读</h3>
+<ul>
+<li><a href="https://developers.figma.com/docs/figma-mcp-server/" target="_blank">Figma MCP server 文档</a> 与 <a href="https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/" target="_blank">Tools and prompts</a>（官方，2026-12-17 读取）</li>
+<li><a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/" target="_blank">Figma · Rate limits &amp; access</a>（官方，2026-12-17 读取）</li>
+<li><a href="https://github.com/figma/mcp-server-guide" target="_blank">figma/mcp-server-guide</a> — 插件、示例规则与 <a href="https://github.com/figma/mcp-server-guide/tree/main/skills" target="_blank">skills 目录</a></li>
+<li><a href="https://github.com/figma/code-connect" target="_blank">figma/code-connect</a> 与 <a href="https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect" target="_blank">Code Connect 帮助页</a></li>
+<li><a href="https://github.com/GLips/Figma-Context-MCP" target="_blank">GLips/Figma-Context-MCP</a>（Framelink，据仓库页 2026-12 约 16.5k 星）</li>
+<li><a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank">anthropics/skills · frontend-design</a></li>
+<li><a href="https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md" target="_blank">vercel-labs/agent-skills · web-design-guidelines</a></li>
+<li><a href="https://github.com/microsoft/playwright-mcp" target="_blank">microsoft/playwright-mcp</a> · <a href="https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md" target="_blank">anthropics/skills · webapp-testing</a> · <a href="https://ui.shadcn.com/docs/mcp" target="_blank">shadcn/ui · MCP</a></li>
+</ul>
+</div>
+<footer>BigCat · Super Individual · Skill 37 · 2026-12-17</footer>
+</div>
+<script src="https://hub.cissychen.com/comments.js" defer></script>
+<script src="https://hub.cissychen.com/search.js" defer></script>
+<script src="https://hub.cissychen.com/index-button.js" defer></script>
+<script src="https://hub.cissychen.com/i18n-tts.js" defer></script>
+</body></html>
