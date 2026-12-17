@@ -77,8 +77,8 @@ footer{text-align:center;padding:50px 0 12px;font-size:0.82rem;color:#6a6e88}
 <div class="container">
 <header>
 <span class="week-tag">SKILL 37 / FRONTEND · DEEP DIVE</span>
-<h1>Figma MCP 与 Design-to-Code 流水线</h1>
-<h2>读实时设计稿 → 生成组件 → 可访问性审计——每一段由谁负责，在哪一段会断</h2>
+<h1 data-tts="78f919594333f01b">Figma MCP 与 Design-to-Code 流水线</h1>
+<h2 data-tts="d59a17e16636231a">读实时设计稿 → 生成组件 → 可访问性审计——每一段由谁负责，在哪一段会断</h2>
 <div class="date">2026-12-17 · BigCat</div>
 <p class="pitch">上期说接入型工具治的是「跟设计稿不像」。这期把整条链拆开：<strong>Figma 官方 MCP 管读，Figma 自家 skill 管怎么读，Code Connect 管复用，Vercel 的审计 skill 和 Playwright 管验收。</strong>每一段都点名到具体条目。</p>
 </header>
@@ -86,13 +86,13 @@ footer{text-align:center;padding:50px 0 12px;font-size:0.82rem;color:#6a6e88}
 <a href="frontend-ui-skills-roundup-skill36.html">上一期 → Skill 36 前端设计与 UI 类榜单</a> · <a href="playwright-mcp-skill11.html">Skill 11 浏览器自动化 MCP</a> · <a href="plan-validate-execute-skill24.html">Skill 24 plan-validate-execute</a>
 </div>
 <div class="intro">
-<h3>// WHY THIS MATTERS</h3>
+<h3 data-tts="07416ba8dd695f5f">// WHY THIS MATTERS</h3>
 <p>截图喂给模型，它只能猜间距、猜颜色、猜哪块是按钮。Figma MCP 把猜换成读：frame 的层级、auto layout（自动布局）、变量、组件实例，都以结构化数据交出来。但「读得到」不等于「写得对」——Figma 自己在 skill 里写了一长串「不要做」，几乎每一条都是一种真实的还原失真。这期就照着这些「不要」走一遍。</p>
 </div>
 <!-- ============ 1 ============ -->
 <div class="section">
 <span class="num">// 01</span>
-<h2>它替你干掉什么 · 装法 · 第一条能跑的用法</h2>
+<h2 data-tts="7cc27d61a5574d6f">它替你干掉什么 · 装法 · 第一条能跑的用法</h2>
 <div class="claim">论断：替你干掉的是「对着截图量像素」这一步；装的时候要连 skill 一起装，只接 server 少了一半。</div>
 <pre><code><span class="tag-com"># 推荐：插件 = 远程 server + Figma 官方 skills</span>
 claude plugin install figma@claude-plugins-official
@@ -108,7 +108,7 @@ claude mcp add playwright npx @playwright/mcp@latest</code></pre>
 用项目里已有的组件和 token，不要硬编码颜色；
 做完用 web-design-guidelines 审 src/components/PricingCard.tsx</code></pre>
 <p>远程 server 需要你在 prompt 里给 frame 或图层的链接；桌面 server 则直接读你在 Figma 桌面版里的当前选区（据 Figma 开发者文档，2026-12-17 读取）。</p>
-<h3>这条链上的条目</h3>
+<h3 data-tts="3248313e7a008ec0">这条链上的条目</h3>
 <ul>
 <li><strong><a href="https://developers.figma.com/docs/figma-mcp-server/" target="_blank">Figma MCP（远程）</a></strong>— 读：<code>get_design_context</code>、<code>get_metadata</code>、<code>get_screenshot</code>、<code>get_variable_defs</code>。<strong>别装</strong>：团队还没有 Figma 设计稿，或者设计稿本身只是低保真线框。</li>
 <li><strong><a href="https://github.com/figma/mcp-server-guide/tree/main/skills" target="_blank">figma-design-to-code</a></strong>（Figma 官方 skill，随插件装）— 把「先读什么、什么时候不许动手」写成硬流程。<strong>别装</strong>：基本没有理由不装，它就是给上面那个 server 用的说明书。</li>
@@ -123,7 +123,7 @@ claude mcp add playwright npx @playwright/mcp@latest</code></pre>
 <!-- ============ 2 ============ -->
 <div class="section">
 <span class="num">// 02</span>
-<h2>机制：它凭什么比截图准</h2>
+<h2 data-tts="d0a702a7f5e43b97">机制：它凭什么比截图准</h2>
 <div class="claim">论断：准在三处——读结构而非像素、读变量名而非色值、读组件映射而非重画；而 figma-design-to-code 的作用是不让 agent 跳过任何一处。</div>
 <div class="diagram">get_design_context ──→ 结构 + 默认 React/Tailwind 代码（可要求 Vue / HTML+CSS）
       │ 返回太大或被标为 sparse（稀疏）
@@ -141,7 +141,7 @@ get_code_connect_map → 这个实例 = 你仓库里的 &lt;Button&gt;
 <!-- ============ 3 ============ -->
 <div class="section">
 <span class="num">// 03</span>
-<h2>真实用法与边界</h2>
+<h2 data-tts="5b10e912f1109455">真实用法与边界</h2>
 <div class="claim">论断：设计稿的结构质量决定还原上限；Figma 官方列出的五条文件规范，就是这条链的前置条件。</div>
 <ul>
 <li><strong>auto layout 表达响应式意图</strong>：生成前先在 Figma 里拉一拉 frame，确认它会正确伸缩。绝对定位堆出来的 frame，读出来也是绝对定位——skill 会尽量翻译成原生布局，但意图没画进去就翻译不出来。</li>
@@ -158,24 +158,24 @@ get_code_connect_map → 这个实例 = 你仓库里的 &lt;Button&gt;
 <!-- ============ 4 ============ -->
 <div class="section">
 <span class="num">// 04</span>
-<h2>代价与替代品</h2>
+<h2 data-tts="20771f14097f9761">代价与替代品</h2>
 <div class="claim">论断：这条链的固定成本在设计稿和组件库上，不在 MCP 上；这两样没到位时，直接写代码更快。</div>
-<h3>① token 漂移</h3>
+<h3 data-tts="bff3830f59b69753">① token 漂移</h3>
 <p>Figma 变量叫 <code>color/brand/500</code>，代码里叫 <code>--primary</code>，两边各自演化。没有映射表时，agent 要么硬编码色值，要么挑一个「最像」的 token——后者更危险，因为看着是对的。<code>create_design_system_rules</code> 生成的规则文件要进版本库，并且随 token 改名一起改。</p>
-<h3>② 前期投入</h3>
+<h3 data-tts="1547bf7a7c1c474a">② 前期投入</h3>
 <p>Code Connect 要逐个组件写映射；Professional 套餐只能有一个活跃组件库和一个活跃框架（据 Figma 帮助中心 Code Connect 页，2026-12-17 读取）。组件库不到二三十个组件时，这笔账不划算。</p>
-<h3>③ 什么时候直接写代码更快</h3>
+<h3 data-tts="54b58c653d406dbe">③ 什么时候直接写代码更快</h3>
 <ul>
 <li>设计稿是低保真线框，或图层大量是 <code>Group 12</code> 式的绝对定位——先整理文件比先接 MCP 值。</li>
 <li>改动是「这个按钮再大 4px」这一级——一句话描述比贴链接、取上下文便宜。</li>
 <li>页面主要是数据密集的表格与表单，样式全来自已有组件库——设计稿几乎不提供新信息。</li>
 </ul>
-<h3>④ 替代品</h3>
+<h3 data-tts="f5addd88753e5b99">④ 替代品</h3>
 <p>座席不够 → <strong>Framelink</strong>，走个人令牌、裁剪 API 返回，但只读，也没有 Code Connect。没有设计稿 → <strong>frontend-design</strong> 先出计划再写码，加 <strong>shadcn MCP</strong> 拿现成组件。只想验收 → 跳过接入段，只留 <strong>web-design-guidelines</strong> + <strong>webapp-testing</strong>。</p>
 <div class="res">来源：<a href="https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/" target="_blank">Figma · Tools and prompts</a> · <a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/" target="_blank">Rate limits &amp; access</a> · <a href="https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect" target="_blank">Code Connect 帮助页</a>（均 2026-12-17 读取，页面未标日期）</div>
 </div>
 <div class="crossx">
-<h3>// 越界 · 跨学科的联想</h3>
+<h3 data-tts="2077f3603319c28e">// 越界 · 跨学科的联想</h3>
 <ul>
 <li><b>分子生物学 · 转录与翻译</b>：DNA 先转录成 mRNA，核糖体再按密码子表翻译成蛋白质。设计稿到代码也是两步：MCP 先把 frame「转录」成结构化上下文，agent 再按 Code Connect 这张「密码子表」翻译成组件。像在都有一张查表；不像在于，细胞的密码子表几十亿年不变，你的映射表每次改组件库都会漂。</li>
 <li><b>认知科学 · 双重编码理论</b>：Paivio 1971 年提出，信息同时以语言和图像两套表征存储，回忆更牢。figma-design-to-code 要求结构数据和截图都取，正是让模型拿两套表征互相校对。</li>
@@ -184,7 +184,7 @@ get_code_connect_map → 这个实例 = 你仓库里的 &lt;Button&gt;
 </ul>
 </div>
 <div class="tk">
-<h3>// 十条要点</h3>
+<h3 data-tts="ac8cfabe5930d3ad">// 十条要点</h3>
 <ol class="takeaways">
 <li>Figma MCP 把「对着截图猜间距」换成直接读 frame 的层级、auto layout、变量和组件实例。</li>
 <li>Claude Code 里推荐装 figma@claude-plugins-official 插件，它同时带来远程 server 和 Figma 官方 skills。</li>
@@ -199,13 +199,13 @@ get_code_connect_map → 这个实例 = 你仓库里的 &lt;Button&gt;
 </ol>
 </div>
 <div class="combo">
-<h3>// 一页选购卡</h3>
+<h3 data-tts="754ad03058929a2e">// 一页选购卡</h3>
 <p><strong>先装这三个</strong>：① <code>figma@claude-plugins-official</code>（远程 Figma MCP + <code>figma-design-to-code</code> 等官方 skills）。② <code>@figma/code-connect</code>，先给最常用的五个组件写映射。③ <code>vercel-labs/agent-skills</code> 里的 <code>web-design-guidelines</code>，每个组件生成后过一遍。</p>
 <p><strong>按需再加</strong>：要多断点截图比对 → <code>microsoft/playwright-mcp</code>；设计稿缺空状态与报错页 → <code>frontend-design</code>；只有 View 座席 → Framelink 代替第一项。</p>
 <p><strong>明确别做</strong>：贴整页链接一次实现 · 设计稿全覆盖时还开 frontend-design · 规则文件不进版本库。</p>
 </div>
 <div class="glossary">
-<h3>// 术语表</h3>
+<h3 data-tts="5faa55e9e1444c9a">// 术语表</h3>
 <dl>
 <dt>auto layout</dt><dd>Figma 的自动布局，相当于 CSS 的 flex，表达元素如何随容器伸缩。</dd>
 <dt>sparse response</dt><dd>Figma MCP 标记的稀疏响应：只给了节点骨架，细节不够，不能据此写代码。</dd>
@@ -216,13 +216,13 @@ get_code_connect_map → 这个实例 = 你仓库里的 &lt;Button&gt;
 </dl>
 </div>
 <div class="thinking">
-<h3>// 三个想不通的地方</h3>
+<h3 data-tts="f34a31a444a05885">// 三个想不通的地方</h3>
 <details><summary>get_design_context 默认就返回 React + Tailwind，为什么还要「翻译成项目自己的写法」？</summary><div>因为那段代码是 Figma 对这张 frame 的通用描述，不知道你的组件库、你的 token 名、你用不用 Tailwind。Figma 自己的规则也把它当参照而不是终稿。直接粘进仓库，等于又造了一套平行的组件。</div></details>
 <details><summary>「不修范围外的问题」不会让代码库越来越烂吗？</summary><div>会留下问题，但不会制造新问题。agent 顺手改范围外的样式，最常见的结果是改坏另一个页面而没人发现。范围外的问题记下来另开任务，比混在一次 design-to-code 里改更可审查。</div></details>
 <details><summary>既然最后一关是人眼，自动化省下了什么？</summary><div>省下的是「量」：间距、颜色、素材位置、可访问性这些能机械检查的项被前面几段挡掉了，人只需要看「整体对不对」。人眼从挑错变成拍板。</div></details>
 </div>
 <div class="refs">
-<h3>// 延伸阅读</h3>
+<h3 data-tts="3556284be983a44f">// 延伸阅读</h3>
 <ul>
 <li><a href="https://developers.figma.com/docs/figma-mcp-server/" target="_blank">Figma MCP server 文档</a> 与 <a href="https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/" target="_blank">Tools and prompts</a>（官方，2026-12-17 读取）</li>
 <li><a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/" target="_blank">Figma · Rate limits &amp; access</a>（官方，2026-12-17 读取）</li>
@@ -236,8 +236,8 @@ get_code_connect_map → 这个实例 = 你仓库里的 &lt;Button&gt;
 </div>
 <footer>BigCat · Super Individual · Skill 37 · 2026-12-17</footer>
 </div>
-<script src="https://hub.cissychen.com/comments.js" defer></script>
-<script src="https://hub.cissychen.com/search.js" defer></script>
-<script src="https://hub.cissychen.com/index-button.js" defer></script>
-<script src="https://hub.cissychen.com/i18n-tts.js" defer></script>
+<script defer="" src="https://hub.cissychen.com/comments.js"></script>
+<script defer="" src="https://hub.cissychen.com/search.js"></script>
+<script defer="" src="https://hub.cissychen.com/index-button.js"></script>
+<script defer="" src="https://hub.cissychen.com/i18n-tts.js"></script>
 </body></html>
